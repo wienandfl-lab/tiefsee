@@ -10,14 +10,12 @@
 @font-face{font-family:CI;src:url(fonts/CormorantGaramond-LightItalic.ttf)}
 :root{--fg:#E8F1F2;--mu:#8FA9B3;--ac:#FF7A3D}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{margin:0;color:var(--fg);font:18px/1.6 IS,system-ui,sans-serif;overflow-x:hidden;
   background:linear-gradient(#3FA7C9 0%,#1D6F95 9%,#0E3F63 22%,#08243E 40%,#04142A 60%,#020A17 80%,#010408 100%)}
 .wrap{max-width:860px;margin:0 auto;padding:0 6vw;width:100%}
-/* Jeder Abschnitt ist hoch, der Inhalt bleibt kleben, waehrend er gebaut wird */
-section{height:240vh;position:relative}
-section.hero{height:100vh}
-.stick{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+section{position:relative}
+.stick{position:relative;min-height:100vh;display:flex;align-items:center}
 .depth{font-family:IB;font-size:14px;letter-spacing:.2em;color:var(--mu);text-transform:uppercase}
 h1,h2{font-family:IB;text-transform:uppercase;letter-spacing:-.03em;line-height:.9;margin:.25em 0 .35em}
 h1{font-size:clamp(64px,11vw,160px)}
@@ -34,16 +32,14 @@ h2{font-size:clamp(44px,7vw,96px)}
 .gauge{position:fixed;left:24px;top:50%;translate:0 -50%;font-family:IB;font-size:13px;letter-spacing:.1em;writing-mode:vertical-rl;rotate:180deg;color:var(--fg);opacity:.6}
 .end .stick{text-align:center;justify-content:center}
 .end .facts{justify-content:center}
-/* Agentic Build: Rahmen + Cursor */
-.frame{position:absolute;left:0;top:0;border:1.5px dashed var(--a);pointer-events:none;opacity:0;border-radius:3px}
-.frame i{position:absolute;width:8px;height:8px;background:#fff;border:1.5px solid var(--a);border-radius:2px}
+/* Agentic Build: weisse Rahmen + weisse Cursor, keine Namen */
+.frame{position:absolute;left:0;top:0;border:1.5px dashed rgba(255,255,255,.85);pointer-events:none;opacity:0;border-radius:3px}
+.frame i{position:absolute;width:8px;height:8px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .frame i:nth-child(1){left:-5px;top:-5px}.frame i:nth-child(2){right:-5px;top:-5px}
 .frame i:nth-child(3){left:-5px;bottom:-5px}.frame i:nth-child(4){right:-5px;bottom:-5px}
-.frame b{position:absolute;left:-1.5px;bottom:100%;margin-bottom:8px;font:11px/1 IB;letter-spacing:.04em;background:var(--a);color:#04121F;padding:4px 7px;border-radius:4px;white-space:nowrap;text-transform:none}
-.cur{position:fixed;left:0;top:0;pointer-events:none;z-index:10;will-change:transform}
-.cur svg{display:block;width:24px;height:24px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
-.cur span{position:absolute;left:20px;top:22px;font:11px/1 IB;letter-spacing:.03em;background:var(--a);color:#04121F;padding:5px 8px;border-radius:10px;white-space:nowrap}
-.ring{position:fixed;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid var(--a);border-radius:50%;pointer-events:none;opacity:0;z-index:9}
+.cur{position:fixed;left:0;top:0;pointer-events:none;z-index:10;will-change:transform;opacity:0;transition:opacity .4s}
+.cur svg{display:block;width:24px;height:24px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+.ring{position:fixed;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid #fff;border-radius:50%;pointer-events:none;opacity:0;z-index:9}
 @media(max-width:700px){.gauge{display:none}}
 @media(prefers-reduced-motion:reduce){.cur,.ring,.frame{display:none}}
 </style>
@@ -93,31 +89,43 @@ document.documentElement.classList.add('js');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-
-// Drei "Agenten": ein Akzent (Orange) + zwei ruhige Toene
-const AG = [{ n: 'Anglerfisch', c: '#FF7A3D' }, { n: 'Qualle', c: '#7FD6E6' }, { n: 'Krake', c: '#C3B6FF' }];
-const ARROW = '<svg viewBox="0 0 24 24"><path d="M3 2v18l5-4.6 3.6 7.4 3.2-1.5L11.3 14H18z" fill="var(--a)" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-const curs = AG.map(a => {
-  const c = document.createElement('div'); c.className = 'cur'; c.style.setProperty('--a', a.c); c.innerHTML = ARROW + `<span>${a.n}</span>`;
-  const r = document.createElement('div'); r.className = 'ring'; r.style.setProperty('--a', a.c);
-  document.body.append(c, r); return { c, r };
+const NA = 3;
+const ARROW = '<svg viewBox="0 0 24 24"><path d="M3 2v18l5-4.6 3.6 7.4 3.2-1.5L11.3 14H18z" fill="#fff" stroke="#0A1A26" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+const curs = [...Array(NA)].map(() => {
+  const c = document.createElement('div'); c.className = 'cur'; c.innerHTML = ARROW;
+  const r = document.createElement('div'); r.className = 'ring';
+  document.body.append(c, r); return { c, r, x: innerWidth, y: innerHeight / 2 };
 });
+const home = a => ({ x: innerWidth * [.86, .93, .8][a], y: innerHeight * [.22, .55, .84][a] });
 
-// Abschnitte + Bauteile: jeder Text wird in einzelne Buchstaben zerlegt
+// Uebergaben: [Abschnitt, Bauteil] -> einer zieht die Box, ein anderer schreibt rein
+const HANDOFF = new Set(['1,1', '3,3']);
+
 const secs = [...document.querySelectorAll('section')].map((el, si) => {
   const stick = el.querySelector('.stick');
   const parts = [...el.querySelectorAll('[data-b]')].map((e, i) => {
     const txt = e.textContent; e.textContent = '';
     const cs = [...txt].map(ch => { const s = document.createElement('span'); s.textContent = ch; e.appendChild(s); return s; });
-    const a = (i + si) % 3;
-    const f = document.createElement('div'); f.className = 'frame'; f.style.setProperty('--a', AG[a].c);
-    f.innerHTML = '<i></i><i></i><i></i><i></i><b></b>'; stick.appendChild(f);
-    return { e, cs, a, f, lab: f.querySelector('b'), start: .05 + i * .11, dur: .28, n: -1, lt: '', script: e.classList.contains('script') };
+    const f = document.createElement('div'); f.className = 'frame'; f.innerHTML = '<i></i><i></i><i></i><i></i>'; stick.appendChild(f);
+    return { e, cs, f, n: -1, script: e.classList.contains('script'), hand: HANDOFF.has(si + ',' + i) };
   });
-  return { el, stick, parts, hint: el.querySelector('.hint'), hero: el.classList.contains('hero') };
+  // Zeitplan: jeder Agent macht immer nur eine Sache gleichzeitig
+  const F = Array(NA).fill(0), segs = [...Array(NA)].map(() => []), D = .45, L = .6;
+  const free = (ex = -1) => F.map((v, a) => [v, a]).filter(x => x[1] !== ex).sort((x, y) => x[0] - y[0])[0][1];
+  parts.forEach((p, i) => {
+    const d = free(); p.ds = Math.max(i * .42, F[d]); p.de = p.ds + D; F[d] = p.de;
+    let w = d;
+    if (p.hand) { w = free(d); p.ws = Math.max(p.de - .05, F[w]); F[d] = p.ws + L * .45; p.hold = 1; }
+    else p.ws = p.de;
+    p.we = p.ws + L; F[w] = p.we;
+    segs[d].push({ k: 'd', p, s: p.ds, e: p.de }); if (p.hold) segs[d].push({ k: 'h', p, s: p.de, e: F[d] }); segs[w].push({ k: 'w', p, s: p.ws, e: p.we });
+  });
+  const T = Math.max(...parts.map(p => p.we)), sc = .94 / T;
+  parts.forEach(p => { for (const k of ['ds', 'de', 'ws', 'we']) p[k] = .02 + p[k] * sc; });
+  segs.forEach(g => { g.forEach(x => { x.s = .02 + x.s * sc; x.e = .02 + x.e * sc; }); g.sort((x, y) => x.s - y.s); });
+  return { el, stick, parts, segs, P: RM ? 1 : 0, hint: el.querySelector('.hint'), hero: el.classList.contains('hero') };
 });
 
-// Positionen aller Buchstaben relativ zum klebenden Container messen
 function measure() {
   for (const s of secs) {
     const R = s.stick.getBoundingClientRect();
@@ -135,88 +143,108 @@ function measure() {
   }
 }
 
-const t0 = performance.now();
-function progress(s) {
-  if (RM) return 1;
-  if (s.hero) return clamp((performance.now() - t0 - 400) / 4200);
-  const r = s.el.getBoundingClientRect();
-  return clamp(-r.top / (r.height - innerHeight));
-}
-
 function curve(a, b, k) {
   const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, off = Math.sin(Math.PI * k) * Math.min(90, L * .25);
   return { x: a.x + dx * k - dy / L * off, y: a.y + dy * k + dx / L * off, click: -1 };
 }
+const caret = (p, n, R) => { const c = n > 0 ? p.cp[n - 1] : p.cl; return { x: R.left + c.x + 2, y: R.top + c.y }; };
 
-// Wo ist Agent a gerade? Komplett aus dem Scrollfortschritt berechnet (rueckwaerts scrollen = rueckwaerts bauen)
-function agentPos(s, a, P, R) {
-  const home = { x: innerWidth * [.86, .93, .8][a], y: innerHeight * [.22, .55, .84][a] };
-  let prev = home;
-  const ps = s.parts.filter(p => p.a === a);
-  for (const p of ps) {
-    const t = (P - p.start) / p.dur;
-    if (t < 0) return { ...prev, click: -1 };
-    const tl = { x: R.left + p.box.x, y: R.top + p.box.y }, br = { x: tl.x + p.box.w, y: tl.y + p.box.h };
-    const lc = p.cp[p.cp.length - 1], end = { x: R.left + lc.x + 3, y: R.top + lc.y };
-    if (t < 1) {
-      if (t < .25) return curve(prev, tl, ease(t / .25));
-      if (t < .5) { const d = ease((t - .25) / .25); return { x: tl.x + (br.x - tl.x) * d, y: tl.y + (br.y - tl.y) * d, click: (t - .25) / .1 }; }
-      if (t < .88) {
-        const n = Math.round(clamp((t - .5) / .38) * p.cs.length);
-        const c = n > 0 ? p.cp[n - 1] : p.cl, car = { x: R.left + c.x + 3, y: R.top + c.y };
-        const k = ease(clamp((t - .5) / .07));
-        return { x: br.x + (car.x - br.x) * k, y: br.y + (car.y - br.y) * k, click: -1 };
+function agentPos(s, a, R) {
+  const P = s.P; let prev = home(a); const g = s.segs[a];
+  for (const x of g) {
+    if (P < x.s) return { ...prev, click: -1 };
+    const p = x.p, u = (P - x.s) / (x.e - x.s);
+    if (x.k === 'h') { const br = { x: R.left + p.box.x + p.box.w, y: R.top + p.box.y + p.box.h }; if (u <= 1) return { ...br, click: -1 }; prev = br; continue; }
+    if (x.k === 'd') {
+      const tl = { x: R.left + p.box.x, y: R.top + p.box.y }, br = { x: tl.x + p.box.w, y: tl.y + p.box.h };
+      if (u <= 1) {
+        if (u < .45) return curve(prev, tl, ease(u / .45));
+        const k = (u - .45) / .55, d = ease(k); return { x: tl.x + (br.x - tl.x) * d, y: tl.y + (br.y - tl.y) * d, click: k / .3 };
       }
-      return { ...end, click: p.script ? (t - .88) / .1 : -1 };
+      prev = br;
+    } else {
+      const st = caret(p, 0, R), en = caret(p, p.cs.length, R);
+      if (u <= 1) {
+        if (u < .25) return curve(prev, st, ease(u / .25));
+        if (u < .35) return { ...st, click: (u - .25) / .1 };
+        if (u < .9) return { ...caret(p, Math.round((u - .35) / .55 * p.cs.length), R), click: -1 };
+        return { ...en, click: p.script ? (u - .9) / .1 : -1 };
+      }
+      prev = en;
     }
-    prev = end;
   }
-  if (!ps.length) return { ...home, click: -1 };
-  const last = ps[ps.length - 1];
-  return curve(prev, home, ease(clamp((P - last.start - last.dur) / .12)));
+  const last = g[g.length - 1];
+  return last ? curve(prev, home(a), ease(clamp((P - last.e) / .08))) : { ...prev, click: -1 };
 }
 
-function frame(now) {
-  let active = null;
-  for (const s of secs) {
-    const P = progress(s); s.P = P;
-    const r = s.el.getBoundingClientRect();
-    if (r.top <= innerHeight * .5 && r.bottom > innerHeight * .5) active = s;
-    for (const p of s.parts) {
-      const t = clamp((P - p.start) / p.dur);
-      const n = Math.round(clamp((t - .5) / .38) * p.cs.length);
-      if (n !== p.n) { p.cs.forEach((c, i) => c.style.visibility = i < n ? '' : 'hidden'); p.n = n; }
-      const d = ease(clamp((t - .25) / .25));
-      p.f.style.opacity = t < .25 ? 0 : t < .88 ? 1 : 1 - (t - .88) / .12;
-      p.f.style.width = p.box.w * d + 'px'; p.f.style.height = p.box.h * d + 'px';
-      const lt = `${Math.round(p.box.w * d)} × ${Math.round(p.box.h * d)}`;
-      if (lt !== p.lt) { p.lab.textContent = lt; p.lt = lt; }
-      if (p.script) p.e.classList.toggle('painted', t >= .9);
-    }
-    if (s.hint) s.hint.classList.toggle('on', P > .8);
+function paint(s) {
+  for (const p of s.parts) {
+    const ud = clamp((s.P - p.ds) / (p.de - p.ds)), uw = clamp((s.P - p.ws) / (p.we - p.ws));
+    const n = Math.round(clamp((uw - .35) / .55) * p.cs.length);
+    if (n !== p.n) { p.cs.forEach((c, i) => c.style.visibility = i < n ? '' : 'hidden'); p.n = n; }
+    const d = ease(clamp((ud - .45) / .55));
+    p.f.style.opacity = ud <= .45 ? 0 : uw < .9 ? 1 : 1 - (uw - .9) / .1;
+    p.f.style.width = p.box.w * d + 'px'; p.f.style.height = p.box.h * d + 'px';
+    if (p.script) p.e.classList.toggle('painted', uw >= .93);
   }
-  curs.forEach(({ c, r }, a) => {
-    if (!active || RM) { c.style.opacity = 0; r.style.opacity = 0; return; }
-    const R = active.stick.getBoundingClientRect(), q = agentPos(active, a, active.P, R);
-    const x = q.x + Math.sin(now / 700 + a * 2) * 2.5, y = q.y + Math.cos(now / 900 + a) * 2.5;
-    c.style.opacity = 1; c.style.transform = `translate(${x - 3}px,${y - 2}px)`;
-    if (q.click >= 0 && q.click <= 1) { r.style.opacity = 1 - q.click; r.style.transform = `translate(${x}px,${y}px) scale(${.3 + q.click * 1.2})`; }
-    else r.style.opacity = 0;
+  if (s.hint) s.hint.classList.toggle('on', s.P > .9);
+}
+
+// --- Weiches Scrollen: Mausrad-Rasten werden ausgeglichen ---
+let tgt = scrollY, cur = scrollY, wheeling = false;
+const maxY = () => document.documentElement.scrollHeight - innerHeight;
+if (!RM) addEventListener('wheel', e => {
+  if (e.ctrlKey) return; e.preventDefault();
+  const d = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+  if (!wheeling) tgt = cur = scrollY;
+  wheeling = true; tgt = clamp(tgt + d, 0, maxY());
+}, { passive: false });
+document.querySelector('.end .hint a').addEventListener('click', e => { e.preventDefault(); if (RM) return scrollTo(0, 0); if (!wheeling) cur = scrollY; tgt = 0; wheeling = true; });
+
+let last = performance.now(), lastY = scrollY, vel = 0;
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (wheeling) { cur += (tgt - cur) * (1 - Math.exp(-dt * 8)); if (Math.abs(tgt - cur) < .5) { cur = tgt; wheeling = false; } scrollTo(0, cur); }
+  // Scroll-Tempo, geglaettet -> Bau-Tempo
+  const v = Math.abs(scrollY - lastY) / Math.max(dt, 1e-3); lastY = scrollY;
+  vel += (v - vel) * (1 - Math.exp(-dt * 3));
+  const H = innerHeight;
+  let active = null;
+  for (const s of secs) { if (s.stick.getBoundingClientRect().top < H * .3) active = s; }
+  for (const s of secs) {
+    if (s.P >= 1) continue;
+    const r = s.stick.getBoundingClientRect();
+    if (window.__freeze) { paint(s); continue; }
+    if (s === active) s.P = Math.min(1, s.P + dt * Math.min(1.4, (s.hero ? .24 : .1) + vel / H * 1.3));
+    else if (r.bottom < H * .5) s.P = Math.min(1, s.P + dt * 2);
+    paint(s);
+  }
+  const k = 1 - Math.exp(-dt * 16);
+  curs.forEach((q, a) => {
+    if (!active || RM) { q.c.style.opacity = 0; q.r.style.opacity = 0; return; }
+    const t = agentPos(active, a, active.stick.getBoundingClientRect());
+    q.x += (t.x - q.x) * k; q.y += (t.y - q.y) * k;
+    const x = q.x + Math.sin(now / 700 + a * 2) * 2, y = q.y + Math.cos(now / 900 + a) * 2;
+    q.c.style.opacity = 1; q.c.style.transform = `translate(${x - 3}px,${y - 2}px)`;
+    if (t.click >= 0 && t.click <= 1) { q.r.style.opacity = 1 - t.click; q.r.style.transform = `translate(${x}px,${y}px) scale(${.3 + t.click * 1.2})`; }
+    else q.r.style.opacity = 0;
   });
   requestAnimationFrame(frame);
 }
 
 measure();
-document.fonts.ready.then(measure);
+secs.forEach(paint);
+document.fonts.ready.then(() => { measure(); secs.forEach(paint); });
 addEventListener('resize', measure);
 requestAnimationFrame(frame);
 
-// Tiefenmesser: Scrollposition -> Meter
+// Tiefenmesser
 const g = document.getElementById('g');
 addEventListener('scroll', () => {
-  const p = scrollY / (document.documentElement.scrollHeight - innerHeight);
+  const p = scrollY / maxY();
   g.textContent = Math.round(p * 10935).toLocaleString('de-DE') + ' M';
 }, { passive: true });
+window.__secs = secs;
 </script>
 </body>
 </html>
