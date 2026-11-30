@@ -11,73 +11,206 @@
 :root{--fg:#E8F1F2;--mu:#8FA9B3;--ac:#FF7A3D}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;color:var(--fg);font:18px/1.6 IS,system-ui,sans-serif;
-  /* Der ganze Hintergrund ist ein einziger Verlauf: von Oberflaeche bis Graben */
+body{margin:0;color:var(--fg);font:18px/1.6 IS,system-ui,sans-serif;overflow-x:hidden;
   background:linear-gradient(#3FA7C9 0%,#1D6F95 9%,#0E3F63 22%,#08243E 40%,#04142A 60%,#020A17 80%,#010408 100%)}
-.wrap{max-width:860px;margin:0 auto;padding:0 6vw}
-section{min-height:100vh;display:flex;align-items:center;padding:120px 0}
+.wrap{max-width:860px;margin:0 auto;padding:0 6vw;width:100%}
+/* Jeder Abschnitt ist hoch, der Inhalt bleibt kleben, waehrend er gebaut wird */
+section{height:240vh;position:relative}
+section.hero{height:100vh}
+.stick{position:sticky;top:0;height:100vh;display:flex;align-items:center}
 .depth{font-family:IB;font-size:14px;letter-spacing:.2em;color:var(--mu);text-transform:uppercase}
 h1,h2{font-family:IB;text-transform:uppercase;letter-spacing:-.03em;line-height:.9;margin:.25em 0 .35em}
 h1{font-size:clamp(64px,11vw,160px)}
 h2{font-size:clamp(44px,7vw,96px)}
-.script{font-family:CI;font-size:clamp(34px,4.4vw,60px);text-transform:none;letter-spacing:0;display:block;color:var(--ac);margin-top:.15em}
+.t{display:block}
+.script{font-family:CI;font-size:clamp(34px,4.4vw,60px);text-transform:none;letter-spacing:0;display:block;color:var(--ac);margin-top:.15em;transition:color .5s}
 .script.pre{margin:0 0 .1em}
-p{color:var(--mu);max-width:560px}
-p b{color:var(--fg);font-weight:normal}
+.js .script:not(.painted){color:var(--fg)}
 .facts{display:flex;margin-top:30px}
-.fact{border-top:2px solid rgba(232,241,242,.2);padding-top:14px}
 .fact b{font-family:IB;font-size:56px;line-height:1.1;display:block;color:var(--fg)}
-.fact span{font-size:14px;color:var(--mu)}
-.hint{margin-top:60px;font-size:14px;color:var(--fg);opacity:.7}
-/* Tiefenmesser links */
+.fact>span{font-size:14px;color:var(--mu)}
+.hint{margin-top:60px;font-size:14px;color:var(--fg);opacity:.7;transition:opacity .6s}
+.js .hint:not(.on){opacity:0}
 .gauge{position:fixed;left:24px;top:50%;translate:0 -50%;font-family:IB;font-size:13px;letter-spacing:.1em;writing-mode:vertical-rl;rotate:180deg;color:var(--fg);opacity:.6}
-.end{text-align:center;justify-content:center}
+.end .stick{text-align:center;justify-content:center}
 .end .facts{justify-content:center}
-.end p{margin:0 auto}
-@media(max-width:700px){.facts{grid-template-columns:1fr}.gauge{display:none}}
+/* Agentic Build: Rahmen + Cursor */
+.frame{position:absolute;left:0;top:0;border:1.5px dashed var(--a);pointer-events:none;opacity:0;border-radius:3px}
+.frame i{position:absolute;width:8px;height:8px;background:#fff;border:1.5px solid var(--a);border-radius:2px}
+.frame i:nth-child(1){left:-5px;top:-5px}.frame i:nth-child(2){right:-5px;top:-5px}
+.frame i:nth-child(3){left:-5px;bottom:-5px}.frame i:nth-child(4){right:-5px;bottom:-5px}
+.frame b{position:absolute;left:-1.5px;bottom:100%;margin-bottom:8px;font:11px/1 IB;letter-spacing:.04em;background:var(--a);color:#04121F;padding:4px 7px;border-radius:4px;white-space:nowrap;text-transform:none}
+.cur{position:fixed;left:0;top:0;pointer-events:none;z-index:10;will-change:transform}
+.cur svg{display:block;width:24px;height:24px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+.cur span{position:absolute;left:20px;top:22px;font:11px/1 IB;letter-spacing:.03em;background:var(--a);color:#04121F;padding:5px 8px;border-radius:10px;white-space:nowrap}
+.ring{position:fixed;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid var(--a);border-radius:50%;pointer-events:none;opacity:0;z-index:9}
+@media(max-width:700px){.gauge{display:none}}
+@media(prefers-reduced-motion:reduce){.cur,.ring,.frame{display:none}}
 </style>
 </head>
 <body>
 <div class="gauge" id="g">0 M</div>
 
-<section><div class="wrap">
-  <div class="depth">0 m · Oberfläche</div>
-  <h1>Abtauchen<span class="script">elf Kilometer nach unten</span></h1>
+<section class="hero"><div class="stick"><div class="wrap">
+  <div class="depth" data-b>0 m · Oberfläche</div>
+  <h1><span class="t" data-b>Abtauchen</span><span class="script" data-b>elf Kilometer nach unten</span></h1>
   <div class="hint">↓</div>
-</div></section>
+</div></div></section>
 
-<section><div class="wrap">
-  <div class="depth">200 m · Sonnenlichtzone</div>
-  <h2>Das Licht<span class="script">wird schwächer</span></h2>
-  <div class="facts"><div class="fact"><b>90 %</b><span>aller Meereslebewesen</span></div></div>
-</div></section>
+<section><div class="stick"><div class="wrap">
+  <div class="depth" data-b>200 m · Sonnenlichtzone</div>
+  <h2><span class="t" data-b>Das Licht</span><span class="script" data-b>wird schwächer</span></h2>
+  <div class="facts"><div class="fact"><b data-b>90 %</b><span data-b>aller Meereslebewesen</span></div></div>
+</div></div></section>
 
-<section><div class="wrap">
-  <div class="depth">1.000 m · Dämmerzone</div>
-  <h2>Ewige<span class="script">Dämmerung</span></h2>
-  <div class="facts"><div class="fact"><b>0 %</b><span>Sonnenlicht</span></div></div>
-</div></section>
+<section><div class="stick"><div class="wrap">
+  <div class="depth" data-b>1.000 m · Dämmerzone</div>
+  <h2><span class="t" data-b>Ewige</span><span class="script" data-b>Dämmerung</span></h2>
+  <div class="facts"><div class="fact"><b data-b>0 %</b><span data-b>Sonnenlicht</span></div></div>
+</div></div></section>
 
-<section><div class="wrap">
-  <div class="depth">4.000 m · Tiefsee-Ebene</div>
-  <h2><span class="script pre">die</span>Große Stille</h2>
-  <div class="facts"><div class="fact"><b>400 bar</b><span>Druck</span></div></div>
-</div></section>
+<section><div class="stick"><div class="wrap">
+  <div class="depth" data-b>4.000 m · Tiefsee-Ebene</div>
+  <h2><span class="script pre" data-b>die</span><span class="t" data-b>Große Stille</span></h2>
+  <div class="facts"><div class="fact"><b data-b>400 bar</b><span data-b>Druck</span></div></div>
+</div></div></section>
 
-<section><div class="wrap">
-  <div class="depth">6.000 m · Hadalzone</div>
-  <h2><span class="script pre">die</span>Gräben</h2>
-  <div class="facts"><div class="fact"><b>8.336 m</b><span>tiefster Fisch</span></div></div>
-</div></section>
+<section><div class="stick"><div class="wrap">
+  <div class="depth" data-b>6.000 m · Hadalzone</div>
+  <h2><span class="script pre" data-b>die</span><span class="t" data-b>Gräben</span></h2>
+  <div class="facts"><div class="fact"><b data-b>8.336 m</b><span data-b>tiefster Fisch</span></div></div>
+</div></div></section>
 
-<section class="end"><div class="wrap">
-  <div class="depth">10.935 m · Challengertief</div>
-  <h1><span class="script pre">ganz</span>Unten</h1>
-  <div class="facts"><div class="fact"><b>1.000×</b><span>Druck wie an der Oberfläche</span></div></div>
+<section class="end"><div class="stick"><div class="wrap">
+  <div class="depth" data-b>10.935 m · Challengertief</div>
+  <h1><span class="script pre" data-b>ganz</span><span class="t" data-b>Unten</span></h1>
+  <div class="facts"><div class="fact"><b data-b>1.000×</b><span data-b>Druck wie an der Oberfläche</span></div></div>
   <div class="hint"><a href="#" style="color:inherit">↑</a></div>
-</div></section>
+</div></div></section>
 
 <script>
+document.documentElement.classList.add('js');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+
+// Drei "Agenten": ein Akzent (Orange) + zwei ruhige Toene
+const AG = [{ n: 'Anglerfisch', c: '#FF7A3D' }, { n: 'Qualle', c: '#7FD6E6' }, { n: 'Krake', c: '#C3B6FF' }];
+const ARROW = '<svg viewBox="0 0 24 24"><path d="M3 2v18l5-4.6 3.6 7.4 3.2-1.5L11.3 14H18z" fill="var(--a)" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+const curs = AG.map(a => {
+  const c = document.createElement('div'); c.className = 'cur'; c.style.setProperty('--a', a.c); c.innerHTML = ARROW + `<span>${a.n}</span>`;
+  const r = document.createElement('div'); r.className = 'ring'; r.style.setProperty('--a', a.c);
+  document.body.append(c, r); return { c, r };
+});
+
+// Abschnitte + Bauteile: jeder Text wird in einzelne Buchstaben zerlegt
+const secs = [...document.querySelectorAll('section')].map((el, si) => {
+  const stick = el.querySelector('.stick');
+  const parts = [...el.querySelectorAll('[data-b]')].map((e, i) => {
+    const txt = e.textContent; e.textContent = '';
+    const cs = [...txt].map(ch => { const s = document.createElement('span'); s.textContent = ch; e.appendChild(s); return s; });
+    const a = (i + si) % 3;
+    const f = document.createElement('div'); f.className = 'frame'; f.style.setProperty('--a', AG[a].c);
+    f.innerHTML = '<i></i><i></i><i></i><i></i><b></b>'; stick.appendChild(f);
+    return { e, cs, a, f, lab: f.querySelector('b'), start: .05 + i * .11, dur: .28, n: -1, lt: '', script: e.classList.contains('script') };
+  });
+  return { el, stick, parts, hint: el.querySelector('.hint'), hero: el.classList.contains('hero') };
+});
+
+// Positionen aller Buchstaben relativ zum klebenden Container messen
+function measure() {
+  for (const s of secs) {
+    const R = s.stick.getBoundingClientRect();
+    for (const p of s.parts) {
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      p.cp = p.cs.map(c => {
+        const r = c.getBoundingClientRect();
+        if (c.textContent.trim()) { x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom); }
+        return { x: r.right - R.left, y: r.top + r.height / 2 - R.top };
+      });
+      p.box = { x: x0 - R.left - 10, y: y0 - R.top - 6, w: x1 - x0 + 20, h: y1 - y0 + 12 };
+      p.cl = { x: x0 - R.left, y: p.cp[0].y };
+      p.f.style.transform = `translate(${p.box.x}px,${p.box.y}px)`;
+    }
+  }
+}
+
+const t0 = performance.now();
+function progress(s) {
+  if (RM) return 1;
+  if (s.hero) return clamp((performance.now() - t0 - 400) / 4200);
+  const r = s.el.getBoundingClientRect();
+  return clamp(-r.top / (r.height - innerHeight));
+}
+
+function curve(a, b, k) {
+  const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, off = Math.sin(Math.PI * k) * Math.min(90, L * .25);
+  return { x: a.x + dx * k - dy / L * off, y: a.y + dy * k + dx / L * off, click: -1 };
+}
+
+// Wo ist Agent a gerade? Komplett aus dem Scrollfortschritt berechnet (rueckwaerts scrollen = rueckwaerts bauen)
+function agentPos(s, a, P, R) {
+  const home = { x: innerWidth * [.86, .93, .8][a], y: innerHeight * [.22, .55, .84][a] };
+  let prev = home;
+  const ps = s.parts.filter(p => p.a === a);
+  for (const p of ps) {
+    const t = (P - p.start) / p.dur;
+    if (t < 0) return { ...prev, click: -1 };
+    const tl = { x: R.left + p.box.x, y: R.top + p.box.y }, br = { x: tl.x + p.box.w, y: tl.y + p.box.h };
+    const lc = p.cp[p.cp.length - 1], end = { x: R.left + lc.x + 3, y: R.top + lc.y };
+    if (t < 1) {
+      if (t < .25) return curve(prev, tl, ease(t / .25));
+      if (t < .5) { const d = ease((t - .25) / .25); return { x: tl.x + (br.x - tl.x) * d, y: tl.y + (br.y - tl.y) * d, click: (t - .25) / .1 }; }
+      if (t < .88) {
+        const n = Math.round(clamp((t - .5) / .38) * p.cs.length);
+        const c = n > 0 ? p.cp[n - 1] : p.cl, car = { x: R.left + c.x + 3, y: R.top + c.y };
+        const k = ease(clamp((t - .5) / .07));
+        return { x: br.x + (car.x - br.x) * k, y: br.y + (car.y - br.y) * k, click: -1 };
+      }
+      return { ...end, click: p.script ? (t - .88) / .1 : -1 };
+    }
+    prev = end;
+  }
+  if (!ps.length) return { ...home, click: -1 };
+  const last = ps[ps.length - 1];
+  return curve(prev, home, ease(clamp((P - last.start - last.dur) / .12)));
+}
+
+function frame(now) {
+  let active = null;
+  for (const s of secs) {
+    const P = progress(s); s.P = P;
+    const r = s.el.getBoundingClientRect();
+    if (r.top <= innerHeight * .5 && r.bottom > innerHeight * .5) active = s;
+    for (const p of s.parts) {
+      const t = clamp((P - p.start) / p.dur);
+      const n = Math.round(clamp((t - .5) / .38) * p.cs.length);
+      if (n !== p.n) { p.cs.forEach((c, i) => c.style.visibility = i < n ? '' : 'hidden'); p.n = n; }
+      const d = ease(clamp((t - .25) / .25));
+      p.f.style.opacity = t < .25 ? 0 : t < .88 ? 1 : 1 - (t - .88) / .12;
+      p.f.style.width = p.box.w * d + 'px'; p.f.style.height = p.box.h * d + 'px';
+      const lt = `${Math.round(p.box.w * d)} × ${Math.round(p.box.h * d)}`;
+      if (lt !== p.lt) { p.lab.textContent = lt; p.lt = lt; }
+      if (p.script) p.e.classList.toggle('painted', t >= .9);
+    }
+    if (s.hint) s.hint.classList.toggle('on', P > .8);
+  }
+  curs.forEach(({ c, r }, a) => {
+    if (!active || RM) { c.style.opacity = 0; r.style.opacity = 0; return; }
+    const R = active.stick.getBoundingClientRect(), q = agentPos(active, a, active.P, R);
+    const x = q.x + Math.sin(now / 700 + a * 2) * 2.5, y = q.y + Math.cos(now / 900 + a) * 2.5;
+    c.style.opacity = 1; c.style.transform = `translate(${x - 3}px,${y - 2}px)`;
+    if (q.click >= 0 && q.click <= 1) { r.style.opacity = 1 - q.click; r.style.transform = `translate(${x}px,${y}px) scale(${.3 + q.click * 1.2})`; }
+    else r.style.opacity = 0;
+  });
+  requestAnimationFrame(frame);
+}
+
+measure();
+document.fonts.ready.then(measure);
+addEventListener('resize', measure);
+requestAnimationFrame(frame);
+
 // Tiefenmesser: Scrollposition -> Meter
 const g = document.getElementById('g');
 addEventListener('scroll', () => {
