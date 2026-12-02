@@ -50,11 +50,11 @@ h2{font-size:clamp(44px,6.4vw,92px)}
 .end .press{margin-left:auto;margin-right:auto}
 /* Agentic Build: weisse Rahmen + weisse Cursor, keine Namen */
 .frame{position:absolute;left:0;top:0;border:1.5px dashed rgba(255,255,255,.85);pointer-events:none;opacity:0;border-radius:3px}
-.frame i{position:absolute;width:8px;height:8px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.frame i{position:absolute;width:8px;height:8px;background:#fff;border-radius:2px}
 .frame i:nth-child(1){left:-5px;top:-5px}.frame i:nth-child(2){right:-5px;top:-5px}
 .frame i:nth-child(3){left:-5px;bottom:-5px}.frame i:nth-child(4){right:-5px;bottom:-5px}
-.cur{position:fixed;left:0;top:0;pointer-events:none;z-index:10;will-change:transform;opacity:0;transition:opacity .4s}
-.cur svg{display:block;width:24px;height:24px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+.cur{position:fixed;left:0;top:0;pointer-events:none;z-index:10;will-change:transform;opacity:0;transition:opacity .4s;contain:layout paint}
+.cur svg{display:block;width:24px;height:24px}
 .ring{position:fixed;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid #fff;border-radius:50%;pointer-events:none;opacity:0;z-index:9}
 @media(max-width:700px){.gauge{display:none}}
 @media(prefers-reduced-motion:reduce){.cur,.ring,.frame{display:none}}
@@ -395,11 +395,13 @@ function frame(now) {
   for (const A of agents) runAgent(A, dt, ts);
 
   // Rahmen
-  for (const s of secs) for (const p of s.parts) {
+  for (const s of secs) { if (s.done && s.parts.every(p => !p.fv && p.fo < .01)) continue; for (const p of s.parts) {
     p.fo += (p.fv - p.fo) * (1 - Math.exp(-dt * (p.fv ? 20 : 6)));
-    if (p.fo < .01 && !p.fv) { if (p.f.style.opacity !== '0') p.f.style.opacity = 0; continue; }
-    p.f.style.opacity = p.fo.toFixed(3); p.f.style.width = p.box.w * p.dk + 'px'; p.f.style.height = p.box.h * p.dk + 'px';
-  }
+    if (p.fo < .01 && !p.fv) { if (p._o !== '0') { p.f.style.opacity = 0; p._o = '0'; } continue; }
+    const o = p.fo.toFixed(2), fw = Math.round(p.box.w * p.dk), fh = Math.round(p.box.h * p.dk);
+    if (o !== p._o) { p.f.style.opacity = o; p._o = o; }
+    if (fw !== p._w || fh !== p._h) { p.f.style.width = fw + 'px'; p.f.style.height = fh + 'px'; p._w = fw; p._h = fh; }
+  } }
 
   // Cursor zeichnen, mit hartem Tempo-Limit
   for (const A of agents) {

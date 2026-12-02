@@ -2,12 +2,15 @@
 (() => {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv = document.createElement('canvas'); cv.id = 'ocean'; document.body.prepend(cv);
-const x = cv.getContext('2d');
+const X0 = cv.getContext('2d', { alpha: true });
+let x = X0;
+// Weiche Ebene in Viertel-Aufloesung: Lichtstrahlen, Kaustik, Glows (spart ~94 % Pixel)
+const Q = .25, sc = document.createElement('canvas'), SX = sc.getContext('2d');
 const S = [...document.querySelectorAll('section')];
 let W, H, DPR, ST = [], SH = [], AC = [];
 function resize() {
-  DPR = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight;
-  cv.width = W * DPR; cv.height = H * DPR;
+  DPR = 1; W = innerWidth; H = innerHeight;
+  cv.width = W; cv.height = H; sc.width = Math.ceil(W * Q); sc.height = Math.ceil(H * Q);
   ST = S.map(s => s.offsetTop); SH = S.map(s => s.offsetHeight);
   AC = S.map(s => getComputedStyle(s).getPropertyValue('--ac').trim() || '#FF7A3D');
 }
@@ -49,25 +52,13 @@ function caustics(t) {
 function surface(t) {
   const y0 = SURF() - sy;
   if (y0 + H < 0) return;
-  // Kaustik unter der Oberflaeche
-  x.globalCompositeOperation = 'lighter'; x.globalAlpha = .5;
-  x.drawImage(cc, 0, y0 - 10, W, H * .95);
-  x.globalAlpha = 1;
-  // heller Streifen direkt unter der Oberflaeche
-  let g = x.createLinearGradient(0, y0, 0, y0 + 160); g.addColorStop(0, 'rgba(220,250,255,.35)'); g.addColorStop(1, 'rgba(220,250,255,0)');
-  x.fillStyle = g; x.fillRect(0, y0, W, 160);
-  x.globalCompositeOperation = 'source-over';
+  let g;
   // Himmel + Wellenkante
   const wave = xx => y0 + Math.sin(xx * .011 + t * 1.2) * 7 + Math.sin(xx * .027 - t * 1.9) * 4 + Math.sin(xx * .061 + t * 2.7) * 1.5;
   g = x.createLinearGradient(0, y0 - H * .14, 0, y0); g.addColorStop(0, '#FFE9C4'); g.addColorStop(.5, '#BEEBF5'); g.addColorStop(1, '#8FDCEE');
   x.fillStyle = g; x.beginPath(); x.moveTo(0, -10);
   for (let xx = 0; xx <= W + 12; xx += 12) x.lineTo(xx, wave(xx));
   x.lineTo(W, -10); x.closePath(); x.fill();
-  // Sonne hinter der Oberflaeche
-  x.globalCompositeOperation = 'lighter';
-  g = x.createRadialGradient(W * .72, y0 - 10, 0, W * .72, y0 - 10, H * .45); g.addColorStop(0, 'rgba(255,240,200,.55)'); g.addColorStop(1, 'rgba(255,240,200,0)');
-  x.fillStyle = g; x.fillRect(0, y0 - H * .5, W, H);
-  x.globalCompositeOperation = 'source-over';
   x.lineWidth = 6; x.strokeStyle = 'rgba(255,255,255,.18)'; x.beginPath();
   for (let xx = 0; xx <= W + 12; xx += 12) x.lineTo(xx, wave(xx) + 2); x.stroke();
   x.lineWidth = 1.6; x.strokeStyle = 'rgba(255,255,255,.9)'; x.beginPath();
@@ -75,6 +66,19 @@ function surface(t) {
   // Glitzern auf der Kante
   x.fillStyle = 'rgba(255,255,255,.9)';
   for (let k = 0; k < 26; k++) { const xx = mod(k * 137.7 + t * 18 * (k % 3 + 1), W), a = Math.max(0, Math.sin(t * 3 + k * 1.7)); if (a > .6) x.fillRect(xx, wave(xx) - 1, 2 + a * 4, 1.5); }
+}
+
+function surfaceSoft() {
+  const y0 = SURF() - sy;
+  if (y0 + H < 0) return;
+  x.globalCompositeOperation = 'lighter'; x.globalAlpha = .5;
+  x.drawImage(cc, 0, y0 - 10, W, H * .95);
+  x.globalAlpha = 1;
+  let g = x.createLinearGradient(0, y0, 0, y0 + 160); g.addColorStop(0, 'rgba(220,250,255,.35)'); g.addColorStop(1, 'rgba(220,250,255,0)');
+  x.fillStyle = g; x.fillRect(0, y0, W, 160);
+  g = x.createRadialGradient(W * .72, y0 - 10, 0, W * .72, y0 - 10, H * .45); g.addColorStop(0, 'rgba(255,240,200,.55)'); g.addColorStop(1, 'rgba(255,240,200,0)');
+  x.fillStyle = g; x.fillRect(0, y0 - H * .5, W, H);
+  x.globalCompositeOperation = 'source-over';
 }
 
 // ---------- 3: Lichtstrahlen ----------
@@ -183,6 +187,9 @@ function particles(t, dt) {
     }
     x.globalCompositeOperation = 'source-over';
   }
+}
+function flashlight() {
+  const dp = deepness();
   if (M.x > -999 && dp > .15) {
     x.globalCompositeOperation = 'lighter';
     const g = x.createRadialGradient(M.x, M.y, 0, M.x, M.y, 240); g.addColorStop(0, `rgba(150,225,255,${.12 * dp})`); g.addColorStop(1, 'rgba(150,225,255,0)');
@@ -367,13 +374,18 @@ function pings(t) {
 // ---------- Hauptschleife ----------
 let last = performance.now(), fr = 0, tFix = 12;
 function frame(now) {
+  requestAnimationFrame(frame);
+  if (now - last < 15) return;            // Ozean max ~60 fps (spart bei 144-Hz-Monitoren mehr als die Haelfte)
+  if (document.hidden) { last = now; return; }
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   const t = RM ? tFix : now / 1000;
   sy = scrollY;
-  x.setTransform(DPR, 0, 0, DPR, 0, 0); x.clearRect(0, 0, W, H);
-  zoneGlows();
-  rays(t);
-  if (SURF() - sy + H > 0 && (fr++ % 2 === 0 || RM)) caustics(t);
+  x = SX; x.setTransform(Q, 0, 0, Q, 0, 0); x.clearRect(0, 0, W, H);
+  zoneGlows(); rays(t);
+  if (SURF() - sy + H > 0 && (fr++ % 3 === 0 || RM)) caustics(t);
+  surfaceSoft(); flashlight();
+  x = X0; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H);
+  x.imageSmoothingEnabled = true; x.drawImage(sc, 0, 0, sc.width, sc.height, 0, 0, sc.width / Q, sc.height / Q);
   surface(t);
   particles(t, RM ? 0 : dt);
   squid(t); whale(t); vents(t, RM ? 0 : dt); titanic(t); angler(t); everest(t); seafloor(t);
@@ -382,7 +394,6 @@ function frame(now) {
   schools(t, RM ? 0 : dt);
   bubbles(t, RM ? 0 : dt);
   pings(t);
-  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 })();
