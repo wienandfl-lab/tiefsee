@@ -294,6 +294,67 @@ function titanic(t) {
   x.fillStyle = gg; x.beginPath(); x.moveTo(0, y + 50); x.quadraticCurveTo(W * .6, y + 10, W, y + 40); x.lineTo(W, y + 260); x.lineTo(0, y + 260); x.fill();
 }
 
+
+// ---------- 19: Titan-Tauchboot (implodiert alle 10 s, taucht woanders wieder auf) ----------
+const TITAN = { n: -1, deb: [], bub: [] };
+const hash = k => { const v = Math.sin(k * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+function titan(t, dt) {
+  const sec = 7, top = ST[sec] || 0, sh = SH[sec] || H;
+  if (!vis(top - 200, top + sh + 200)) return;
+  const T = 10, n = Math.floor(t / T), ph = t - n * T;            // Phase 0..10 s
+  const IMP = 8.2;                                                // Zeitpunkt der Implosion
+  const xf = .58 + hash(n) * .3, yf = .16 + hash(n + 7.3) * .42, dir = hash(n + 3.1) < .5 ? 1 : -1;
+  const bx = xf * W + dir * (Math.min(ph, IMP) - 4) * 9, by = top + yf * sh + Math.sin(ph * .8) * 8 - sy;
+  window.__titan = { n, ph: +ph.toFixed(2), x: Math.round(bx), y: Math.round(by + sy) };
+  const Lp = 128, Rp = 30;
+  if (n !== TITAN.n) { TITAN.n = n; TITAN.deb = []; TITAN.bub = []; }
+  if (ph < IMP) {
+    const a = clamp(ph / .8) * clamp((IMP + .05 - ph) / .05);   // einblenden
+    const k = ph > IMP - .12 ? 1 - (ph - (IMP - .12)) / .12 * .55 : 1;   // letzte 0,12 s: Knautschen
+    x.save(); x.translate(bx, by); x.scale(dir * k, k * (ph > IMP - .12 ? .85 : 1)); x.globalAlpha = a;
+    // Scheinwerfer
+    x.globalCompositeOperation = 'lighter';
+    const g = x.createLinearGradient(Lp * .5, 0, Lp * 2.6, 0); g.addColorStop(0, 'rgba(255,245,210,.32)'); g.addColorStop(1, 'rgba(255,245,210,0)');
+    x.fillStyle = g; x.beginPath(); x.moveTo(Lp * .5, -6); x.lineTo(Lp * 2.6, -Rp * 2.4); x.lineTo(Lp * 2.6, Rp * 2.4); x.lineTo(Lp * .5, 6); x.fill();
+    x.globalCompositeOperation = 'source-over';
+    // Kufen
+    x.fillStyle = '#1A1A1A'; x.fillRect(-Lp * .5, Rp - 2, Lp * 1.02, 6); x.fillRect(-Lp * .35, Rp * .6, 5, Rp * .5); x.fillRect(Lp * .3, Rp * .6, 5, Rp * .5);
+    // weisser Rumpf (Verkleidung)
+    x.fillStyle = '#EDEDE8'; x.beginPath(); x.moveTo(-Lp * .5, -Rp * .9); x.lineTo(Lp * .3, -Rp * .9); x.quadraticCurveTo(Lp * .5, -Rp * .9, Lp * .52, 0); x.quadraticCurveTo(Lp * .5, Rp * .9, Lp * .3, Rp * .9); x.lineTo(-Lp * .5, Rp * .9); x.closePath(); x.fill();
+    // Kohlefaser-Mittelteil + Titanringe
+    x.fillStyle = '#262626'; x.fillRect(-Lp * .28, -Rp * .62, Lp * .5, Rp * 1.24);
+    x.fillStyle = '#8E8E8E'; x.fillRect(-Lp * .3, -Rp * .66, 5, Rp * 1.32); x.fillRect(Lp * .21, -Rp * .66, 5, Rp * 1.32);
+    // Bullauge vorne
+    x.fillStyle = '#0B1A24'; x.beginPath(); x.arc(Lp * .43, -2, Rp * .42, 0, 6.2832); x.fill();
+    x.globalCompositeOperation = 'lighter'; x.fillStyle = 'rgba(255,220,150,.55)'; x.beginPath(); x.arc(Lp * .43, -2, Rp * .26, 0, 6.2832); x.fill(); x.globalCompositeOperation = 'source-over';
+    // Heck: 4 Triebwerke
+    x.fillStyle = '#1A1A1A'; for (const yy of [-Rp * .95, -Rp * .35, Rp * .25, Rp * .8]) x.fillRect(-Lp * .62, yy - 5, Lp * .14, 10);
+    const pr = Math.sin(t * 40) * 4; x.fillStyle = '#555'; for (const yy of [-Rp * .95, -Rp * .35, Rp * .25, Rp * .8]) x.fillRect(-Lp * .64, yy - Math.abs(pr), 2, Math.abs(pr) * 2);
+    // Schriftzug
+    x.scale(dir, 1); x.fillStyle = '#1A1A1A'; x.font = '700 9px IB, sans-serif'; x.textAlign = 'center'; x.fillText('TITAN', dir * -Lp * .03, -Rp * .68 - 3); x.textAlign = 'left';
+    x.restore();
+    // Druck-Knacken kurz vorher: kleine Risse/Funken
+    if (ph > IMP - .9 && ph < IMP - .12 && Math.random() < .25) { x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 1; x.beginPath(); const cx = bx + rnd(-30, 30); x.moveTo(cx, by - Rp * .6); x.lineTo(cx + rnd(-8, 8), by + rnd(-10, 10)); x.stroke(); }
+  } else {
+    const q = ph - IMP;                                           // Sekunden seit Implosion
+    if (!TITAN.deb.length) {
+      for (let k = 0; k < 26; k++) { const a = rnd(0, 6.2832), v = rnd(60, 340); TITAN.deb.push({ x: bx, y: by + sy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: rnd(0, 6), vr: rnd(-9, 9), s: rnd(3, 11), c: Math.random() < .55 ? '#EDEDE8' : '#2A2A2A' }); }
+      for (let k = 0; k < 40; k++) TITAN.bub.push({ x: bx + rnd(-30, 30), y: by + sy + rnd(-20, 20), r: rnd(1.5, 6), v: rnd(40, 140), ph: rnd(0, 6) });
+      window.__implosions = (window.__implosions || 0) + 1;
+    }
+    // Blitz + Druckwelle
+    x.globalCompositeOperation = 'lighter';
+    if (q < .35) { const a = 1 - q / .35, g = x.createRadialGradient(bx, by, 0, bx, by, 260); g.addColorStop(0, `rgba(255,250,235,${a})`); g.addColorStop(.3, `rgba(255,200,140,${a * .5})`); g.addColorStop(1, 'rgba(255,200,140,0)'); x.fillStyle = g; x.fillRect(bx - 260, by - 260, 520, 520); }
+    for (let r = 0; r < 2; r++) { const qq = q - r * .12; if (qq > 0 && qq < 1.2) { x.strokeStyle = `rgba(232,194,122,${.6 * (1 - qq / 1.2)})`; x.lineWidth = 3 - r; x.beginPath(); x.arc(bx, by, 20 + qq * 420, 0, 6.2832); x.stroke(); } }
+    x.globalCompositeOperation = 'source-over';
+    const fade = clamp((T - ph) / .6);
+    for (const d of TITAN.deb) { const dec = Math.exp(-dt * 3.2); d.vx *= dec; d.vy = d.vy * dec + 40 * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.r += d.vr * dt; x.save(); x.translate(d.x, d.y - sy); x.rotate(d.r); x.globalAlpha = fade; x.fillStyle = d.c; x.fillRect(-d.s / 2, -d.s / 4, d.s, d.s / 2); x.restore(); }
+    x.strokeStyle = `rgba(230,250,255,${.5 * fade})`; x.lineWidth = 1;
+    for (const b of TITAN.bub) { b.y -= b.v * dt; b.x += Math.sin(t * 3 + b.ph) * .4; x.beginPath(); x.arc(b.x, b.y - sy, b.r, 0, 6.2832); x.stroke(); }
+    x.globalAlpha = 1;
+  }
+}
+
 // ---------- 14: Anglerfisch (Taschenlampe macht ihn sichtbar) ----------
 function angler(t) {
   const sec = 9, top = ST[sec] || 0, sh = SH[sec] || H;
@@ -388,7 +449,7 @@ function frame(now) {
   x.imageSmoothingEnabled = true; x.drawImage(sc, 0, 0, sc.width, sc.height, 0, 0, sc.width / Q, sc.height / Q);
   surface(t);
   particles(t, RM ? 0 : dt);
-  squid(t); whale(t); vents(t, RM ? 0 : dt); titanic(t); angler(t); everest(t); seafloor(t);
+  squid(t); whale(t); vents(t, RM ? 0 : dt); titanic(t); titan(t, RM ? 0 : dt); angler(t); everest(t); seafloor(t);
   jellies(t);
   manta(t);
   schools(t, RM ? 0 : dt);
