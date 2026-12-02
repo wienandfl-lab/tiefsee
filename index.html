@@ -12,7 +12,10 @@
 *{box-sizing:border-box}
 html{scroll-behavior:auto}
 body{margin:0;color:var(--fg);font:18px/1.6 IS,system-ui,sans-serif;overflow-x:hidden;
-  background:linear-gradient(#3FA7C9 0%,#1D6F95 9%,#0E3F63 22%,#08243E 40%,#04142A 60%,#020A17 80%,#010408 100%)}
+  background:linear-gradient(#5CC6DC 0%,#2B9CC2 5%,#1A78A6 10%,#145C8C 17%,#183F78 25%,#22306A 33%,#241F55 41%,#1A1742 50%,#2A1424 56%,#120F2A 62%,#0B1226 70%,#0A0A1C 80%,#07050F 90%,#030206 100%)}
+#ocean{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+section{z-index:1}
+.hero .stick{padding-top:14vh}
 .wrap{max-width:860px;margin:0 auto;padding:0 6vw;width:100%}
 section{position:relative}
 .stick{position:relative;min-height:100vh;display:flex;align-items:center}
@@ -36,7 +39,7 @@ h2{font-size:clamp(44px,6.4vw,92px)}
 .depth,.barl{display:inline-block}
 .hint{margin-top:60px;font-size:14px;color:var(--fg);opacity:.7;transition:opacity .6s}
 .js .hint:not(.on){opacity:0}
-.gauge{position:fixed;left:24px;top:50%;translate:0 -50%;font-family:IB;font-size:13px;letter-spacing:.1em;writing-mode:vertical-rl;rotate:180deg;color:var(--fg);opacity:.8;transition:color .8s}
+.gauge{z-index:2;position:fixed;left:24px;top:50%;translate:0 -50%;font-family:IB;font-size:13px;letter-spacing:.1em;writing-mode:vertical-rl;rotate:180deg;color:var(--fg);opacity:.8;transition:color .8s}
 .end .stick{text-align:center;justify-content:center}
 .end .facts{justify-content:center}
 /* Druck-Balken */
@@ -425,5 +428,6 @@ addEventListener('scroll', () => {
 }, { passive: true });
 window.__secs = secs; window.__agents = agents;
 </script>
+<script src="ocean.js"></script>
 </body>
 </html>
