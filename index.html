@@ -19,14 +19,21 @@ section{position:relative}
 .depth{font-family:IB;font-size:14px;letter-spacing:.2em;color:var(--mu);text-transform:uppercase}
 h1,h2{font-family:IB;text-transform:uppercase;letter-spacing:-.03em;line-height:.9;margin:.25em 0 .35em}
 h1{font-size:clamp(64px,11vw,160px)}
-h2{font-size:clamp(44px,7vw,96px)}
+h2{font-size:clamp(44px,6.4vw,92px)}
 .t{display:block}
 .script{font-family:CI;font-size:clamp(34px,4.4vw,60px);text-transform:none;letter-spacing:0;display:block;color:var(--ac);margin-top:.15em;transition:color .5s}
 .script.pre{margin:0 0 .1em}
 .js .script:not(.painted){color:var(--fg)}
-.facts{display:flex;gap:64px;margin-top:30px;flex-wrap:wrap}
+.facts{display:flex;gap:56px;margin-top:26px;flex-wrap:wrap}
 .fact b{font-family:IB;font-size:56px;line-height:1.1;display:block;color:var(--fg)}
-.fact>span{font-size:14px;color:var(--mu)}
+.fact>span{display:block;font-size:14px;color:var(--mu)}
+.fact b{display:inline-block}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;max-width:640px}
+.chip{display:inline-block;font-size:13px;padding:6px 13px;border:1px solid rgba(232,241,242,.28);border-radius:99px;transition:border-color .4s}
+.js .chip:not(.on){border-color:transparent}
+.chip.tap{border-color:var(--ac);color:var(--ac)}
+.end .chips{justify-content:center;margin-left:auto;margin-right:auto}
+.depth,.barl{display:inline-block}
 .hint{margin-top:60px;font-size:14px;color:var(--fg);opacity:.7;transition:opacity .6s}
 .js .hint:not(.on){opacity:0}
 .gauge{position:fixed;left:24px;top:50%;translate:0 -50%;font-family:IB;font-size:13px;letter-spacing:.1em;writing-mode:vertical-rl;rotate:180deg;color:var(--fg);opacity:.8;transition:color .8s}
@@ -56,7 +63,7 @@ h2{font-size:clamp(44px,7vw,96px)}
 <section class="hero" style="--ac:#FF7A3D"><div class="stick"><div class="wrap">
   <div class="depth" data-b>0 m · Oberfläche</div>
   <h1><span class="t" data-b>Abtauchen</span><span class="script" data-b>elf Kilometer nach unten</span></h1>
-  
+  <div class="facts"><div class="fact"><b data-b>71 %</b><span data-b>der Erde ist Ozean</span></div><div class="fact"><b data-b data-h>80 %</b><span data-b>noch unerforscht</span></div><div class="fact"><b data-b>3.700 m</b><span data-b>mittlere Tiefe</span></div></div>
   <div class="press"><div class="bar" data-b data-v="0.006"><i></i></div><div class="barl" data-b>Druck · 1 bar</div></div>
   <div class="hint">↓</div>
 </div></div></section>
@@ -65,55 +72,87 @@ h2{font-size:clamp(44px,7vw,96px)}
   <div class="depth" data-b>200 m · Sonnenlichtzone</div>
   <h2><span class="t" data-b data-h>Das Licht</span><span class="script" data-b>wird schwächer</span></h2>
   <div class="facts"><div class="fact"><b data-b>90 %</b><span data-b>aller Meereslebewesen</span></div><div class="fact"><b data-b>1 %</b><span data-b>Licht kommt noch an</span></div></div>
+  <div class="chips"><span class="chip" data-b>Plankton</span><span class="chip" data-b>Thunfisch</span><span class="chip" data-b>Delfine</span><span class="chip" data-b>Seeschildkröten</span><span class="chip" data-b>Mantas</span></div>
   <div class="press"><div class="bar" data-b data-v="0.019"><i></i></div><div class="barl" data-b>Druck · 21 bar</div></div>
+</div></div></section>
+
+<section style="--ac:#FF8FB1"><div class="stick"><div class="wrap">
+  <div class="depth" data-b>332 m · Tauchrekord</div>
+  <h2><span class="script pre" data-b>der</span><span class="t" data-b>Tauchrekord</span></h2>
+  <div class="facts"><div class="fact"><b data-b data-h>332 m</b><span data-b>Ahmed Gabr, 2014</span></div><div class="fact"><b data-b>~14 h</b><span data-b>zurück nach oben</span></div></div>
+  <div class="chips"><span class="chip" data-b>Sporttaucher: 40 m</span><span class="chip" data-b>Freitaucher: 214 m</span></div>
+  <div class="press"><div class="bar" data-b data-v="0.031"><i></i></div><div class="barl" data-b>Druck · 34 bar</div></div>
+</div></div></section>
+
+<section style="--ac:#E05CFF"><div class="stick"><div class="wrap">
+  <div class="depth" data-b>700 m · Riesenkalmar</div>
+  <h2><span class="script pre" data-b>der</span><span class="t" data-b data-h>Riesenkalmar</span></h2>
+  <div class="facts"><div class="fact"><b data-b>13 m</b><span data-b>lang</span></div><div class="fact"><b data-b>27 cm</b><span data-b>große Augen</span></div><div class="fact"><b data-b>2004</b><span data-b>erstes Foto lebend</span></div></div>
+  <div class="chips"><span class="chip" data-b>größte Augen im Tierreich</span><span class="chip" data-b>Feind: Pottwal</span></div>
+  <div class="press"><div class="bar" data-b data-v="0.065"><i></i></div><div class="barl" data-b>Druck · 71 bar</div></div>
 </div></div></section>
 
 <section style="--ac:#5CF2D6"><div class="stick"><div class="wrap">
   <div class="depth" data-b>1.000 m · Dämmerzone</div>
   <h2><span class="t" data-b>Ewige</span><span class="script" data-b>Dämmerung</span></h2>
-  <div class="facts"><div class="fact"><b data-b>76 %</b><span data-b>der Tiere leuchten selbst</span></div><div class="fact"><b data-b>4 °C</b><span data-b>Wasser</span></div></div>
+  <div class="facts"><div class="fact"><b data-b data-h>76 %</b><span data-b>der Tiere leuchten selbst</span></div><div class="fact"><b data-b>0 %</b><span data-b>Sonnenlicht</span></div><div class="fact"><b data-b>4 °C</b><span data-b>Wasser</span></div></div>
+  <div class="chips"><span class="chip" data-b>Laternenfisch</span><span class="chip" data-b>Vampirtintenfisch</span><span class="chip" data-b>Beilfisch</span><span class="chip" data-b>Quallen</span></div>
   <div class="press"><div class="bar" data-b data-v="0.092"><i></i></div><div class="barl" data-b>Druck · 101 bar</div></div>
 </div></div></section>
 
 <section style="--ac:#B9A6FF"><div class="stick"><div class="wrap">
   <div class="depth" data-b>2.250 m · Pottwal</div>
   <h2><span class="script pre" data-b>der</span><span class="t" data-b data-h>Pottwal</span></h2>
-  <div class="facts"><div class="fact"><b data-b>90 min</b><span data-b>ohne Luft zu holen</span></div><div class="fact"><b data-b>2.250 m</b><span data-b>tiefster gemessener Tauchgang</span></div></div>
+  <div class="facts"><div class="fact"><b data-b>90 min</b><span data-b>ohne Luft zu holen</span></div><div class="fact"><b data-b>2.250 m</b><span data-b>tiefster Tauchgang</span></div><div class="fact"><b data-b>8 kg</b><span data-b>größtes Gehirn der Welt</span></div></div>
+  <div class="chips"><span class="chip" data-b>230 dB: lautestes Tier</span><span class="chip" data-b>frisst Riesenkalmare</span></div>
   <div class="press"><div class="bar" data-b data-v="0.205"><i></i></div><div class="barl" data-b>Druck · 226 bar</div></div>
 </div></div></section>
 
 <section style="--ac:#FF4E2A"><div class="stick"><div class="wrap">
   <div class="depth" data-b>2.500 m · Hydrothermalquellen</div>
   <h2><span class="t" data-b>Schwarze Raucher</span><span class="script" data-b>kochende Quellen</span></h2>
-  <div class="facts"><div class="fact"><b data-b>400 °C</b><span data-b>heißes Wasser</span></div><div class="fact"><b data-b>1977</b><span data-b>entdeckt</span></div></div>
+  <div class="facts"><div class="fact"><b data-b>400 °C</b><span data-b>heißes Wasser</span></div><div class="fact"><b data-b data-h>2,4 m</b><span data-b>Röhrenwürmer</span></div><div class="fact"><b data-b>1977</b><span data-b>entdeckt</span></div></div>
+  <div class="chips"><span class="chip" data-b>Riesenröhrenwürmer</span><span class="chip" data-b>Yeti-Krabben</span><span class="chip" data-b>Bakterien</span><span class="chip" data-b>Chemosynthese</span></div>
   <div class="press"><div class="bar" data-b data-v="0.228"><i></i></div><div class="barl" data-b>Druck · 251 bar</div></div>
 </div></div></section>
 
 <section style="--ac:#E8C27A"><div class="stick"><div class="wrap">
   <div class="depth" data-b>3.800 m · Wrack</div>
   <h2><span class="script pre" data-b>die</span><span class="t" data-b>Titanic</span></h2>
-  <div class="facts"><div class="fact"><b data-b>73 Jahre</b><span data-b>verschollen</span></div><div class="fact"><b data-b>1985</b><span data-b>wiedergefunden</span></div></div>
+  <div class="facts"><div class="fact"><b data-b>1912</b><span data-b>gesunken</span></div><div class="fact"><b data-b>73 Jahre</b><span data-b>verschollen</span></div><div class="fact"><b data-b>1985</b><span data-b>wiedergefunden</span></div></div>
+  <div class="chips"><span class="chip" data-b>2 Teile</span><span class="chip" data-b>600 m auseinander</span><span class="chip" data-b>Rostzapfen</span><span class="chip" data-b>Bakterien fressen das Eisen</span></div>
   <div class="press"><div class="bar" data-b data-v="0.346"><i></i></div><div class="barl" data-b>Druck · 381 bar</div></div>
 </div></div></section>
 
 <section style="--ac:#7DF9FF"><div class="stick"><div class="wrap">
   <div class="depth" data-b>4.000 m · Tiefsee-Ebene</div>
   <h2><span class="script pre" data-b>die</span><span class="t" data-b data-h>Große Stille</span></h2>
-  <div class="facts"><div class="fact"><b data-b>2 °C</b><span data-b>Wasser</span></div><div class="fact"><b data-b>Wochen</b><span data-b>Fallzeit des Meeresschnees</span></div></div>
+  <div class="facts"><div class="fact"><b data-b>50 %</b><span data-b>der Erdoberfläche</span></div><div class="fact"><b data-b>2 °C</b><span data-b>Wasser</span></div><div class="fact"><b data-b>Wochen</b><span data-b>Fallzeit des Meeresschnees</span></div></div>
+  <div class="chips"><span class="chip" data-b>Seegurken</span><span class="chip" data-b>Dumbo-Oktopus</span><span class="chip" data-b>Glasschwämme</span><span class="chip" data-b>Meeresschnee</span></div>
   <div class="press"><div class="bar" data-b data-v="0.365"><i></i></div><div class="barl" data-b>Druck · 401 bar</div></div>
 </div></div></section>
 
 <section style="--ac:#FF5FA2"><div class="stick"><div class="wrap">
   <div class="depth" data-b>6.000 m · Hadalzone</div>
   <h2><span class="script pre" data-b>die</span><span class="t" data-b>Gräben</span></h2>
-  <div class="facts"><div class="fact"><b data-b>8.336 m</b><span data-b>tiefster Fisch</span></div><div class="fact"><b data-b>1–2 °C</b><span data-b>Wasser</span></div></div>
+  <div class="facts"><div class="fact"><b data-b data-h>8.336 m</b><span data-b>tiefster Fisch</span></div><div class="fact"><b data-b>1–2 °C</b><span data-b>Wasser</span></div></div>
+  <div class="chips"><span class="chip" data-b>Flohkrebse</span><span class="chip" data-b>Schneckenfisch</span><span class="chip" data-b>Xenophyophoren</span></div>
   <div class="press"><div class="bar" data-b data-v="0.546"><i></i></div><div class="barl" data-b>Druck · 601 bar</div></div>
+</div></div></section>
+
+<section style="--ac:#C6FF3D"><div class="stick"><div class="wrap">
+  <div class="depth" data-b>8.849 m · Vergleich</div>
+  <h2><span class="script pre" data-b>selbst der</span><span class="t" data-b>Everest</span></h2>
+  <div class="facts"><div class="fact"><b data-b>8.849 m</b><span data-b>so hoch ist er</span></div><div class="fact"><b data-b>2 km</b><span data-b>Wasser wären noch darüber</span></div></div>
+  <div class="chips"><span class="chip" data-b>passt komplett rein</span></div>
+  <div class="press"><div class="bar" data-b data-v="0.805"><i></i></div><div class="barl" data-b>Druck · 886 bar</div></div>
 </div></div></section>
 
 <section class="end" style="--ac:#FF3B5C"><div class="stick"><div class="wrap">
   <div class="depth" data-b>10.935 m · Challengertief</div>
   <h1><span class="script pre" data-b>ganz</span><span class="t" data-b data-h>Unten</span></h1>
-  <div class="facts"><div class="fact"><b data-b>1.000×</b><span data-b>Druck wie an der Oberfläche</span></div><div class="fact"><b data-b>1960</b><span data-b>erste Menschen unten</span></div></div>
+  <div class="facts"><div class="fact"><b data-b>1.000×</b><span data-b>Druck wie an der Oberfläche</span></div><div class="fact"><b data-b>~5 h</b><span data-b>Abstieg der Trieste</span></div></div>
+  <div class="chips"><span class="chip" data-b>Trieste 1960</span><span class="chip" data-b>Cameron 2012</span><span class="chip" data-b>Vescovo 2019</span></div>
   <div class="press"><div class="bar" data-b data-v="1.000"><i></i></div><div class="barl" data-b>Druck · 1.100 bar</div></div>
   <div class="hint"><a href="#" style="color:inherit">↑</a></div>
 </div></div></section>
@@ -124,18 +163,13 @@ const g = document.getElementById('g');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-const NA = 12;
+const rnd = (a, b) => a + Math.random() * (b - a);
+const NA = 14;            // Anzahl Cursor
+const VMAX = 650;         // Tempo-Limit der Cursor in px/s (Kappe)
 const ARROW = '<svg viewBox="0 0 24 24"><path d="M3 2v18l5-4.6 3.6 7.4 3.2-1.5L11.3 14H18z" fill="#fff" stroke="#0A1A26" stroke-width="1.4" stroke-linejoin="round"/></svg>';
-const curs = [...Array(NA)].map(() => {
-  const c = document.createElement('div'); c.className = 'cur'; c.innerHTML = ARROW;
-  const r = document.createElement('div'); r.className = 'ring';
-  document.body.append(c, r); return { c, r, x: -80, y: innerHeight / 2 };
-});
-// Parkplaetze knapp ausserhalb des Bildschirms: Cursor fliegen rein, arbeiten, fliegen wieder raus
-const home = a => { const r = a % 2, k = ((a >> 1) + .5) / Math.ceil(NA / 2); return { x: r ? innerWidth + 60 : -60, y: innerHeight * (.08 + k * .84) }; };
+window.__ev = [];
 
-// Uebergaben: Elemente mit data-h -> einer zieht die Box, ein anderer schreibt rein
-
+// ---------- Bauteile ----------
 const secs = [...document.querySelectorAll('section')].map((el, si) => {
   const stick = el.querySelector('.stick');
   const parts = [...el.querySelectorAll('[data-b]')].map((e, i) => {
@@ -143,23 +177,11 @@ const secs = [...document.querySelectorAll('section')].map((el, si) => {
     let cs = [];
     if (!bar) { const txt = e.textContent; e.textContent = ''; cs = [...txt].map(ch => { const s = document.createElement('span'); s.textContent = ch; e.appendChild(s); return s; }); }
     const f = document.createElement('div'); f.className = 'frame'; f.innerHTML = '<i></i><i></i><i></i><i></i>'; stick.appendChild(f);
-    return { e, cs, f, n: -1, bar, v: +e.dataset.v || 0, fill: bar && e.querySelector('i'), nc: bar ? 14 : cs.length, script: e.classList.contains('script'), hand: e.hasAttribute('data-h') };
+    return { e, cs, f, i, bar, v: +e.dataset.v || 0, fill: bar && e.querySelector('i'), nc: bar ? 14 : cs.length,
+      script: e.classList.contains('script'), chip: e.classList.contains('chip'), hand: e.hasAttribute('data-h'),
+      st: 'todo', busy: false, n: -1, show: 0, dk: 0, fv: 0, fo: 0 };
   });
-  // Zeitplan: jeder Agent macht immer nur eine Sache gleichzeitig
-  const F = Array(NA).fill(0), segs = [...Array(NA)].map(() => []), D = .45, L = .6;
-  const free = (ex = -1) => F.map((v, a) => [v, a]).filter(x => x[1] !== ex).sort((x, y) => x[0] - y[0])[0][1];
-  parts.forEach((p, i) => {
-    const d = free(); p.ds = Math.max(i * .2, F[d]); p.de = p.ds + D; F[d] = p.de;
-    let w = d;
-    if (p.hand) { w = free(d); p.ws = Math.max(p.de - .05, F[w]); F[d] = p.ws + L * .45; p.hold = 1; }
-    else p.ws = p.de;
-    p.we = p.ws + L; F[w] = p.we;
-    segs[d].push({ k: 'd', p, s: p.ds, e: p.de }); if (p.hold) segs[d].push({ k: 'h', p, s: p.de, e: F[d] }); segs[w].push({ k: 'w', p, s: p.ws, e: p.we });
-  });
-  const T = Math.max(...parts.map(p => p.we)), sc = .94 / T;
-  parts.forEach(p => { for (const k of ['ds', 'de', 'ws', 'we']) p[k] = .02 + p[k] * sc; });
-  segs.forEach(g => { g.forEach(x => { x.s = .02 + x.s * sc; x.e = .02 + x.e * sc; }); g.sort((x, y) => x.s - y.s); });
-  return { el, stick, parts, segs, P: RM ? 1 : 0, hint: el.querySelector('.hint'), hero: el.classList.contains('hero') };
+  return { el, stick, parts, si, done: false, hint: el.querySelector('.hint'), hero: el.classList.contains('hero') };
 });
 
 function measure() {
@@ -167,73 +189,163 @@ function measure() {
     const R = s.stick.getBoundingClientRect();
     for (const p of s.parts) {
       if (p.bar) {
-        const r = p.e.getBoundingClientRect(), w = Math.max(r.width * p.v, 6), y = r.top + r.height / 2 - R.top;
-        p.cp = [...Array(p.nc)].map((_, k) => ({ x: r.left - R.left + w * (k + 1) / p.nc, y }));
+        const r = p.e.getBoundingClientRect(), y = r.top + r.height / 2 - R.top;
+        p.cp = [...Array(p.nc)].map((_, k) => ({ x: r.left - R.left + Math.max(r.width * p.v, 6) * (k + 1) / p.nc, y }));
         p.cl = { x: r.left - R.left, y };
         p.box = { x: r.left - R.left - 10, y: r.top - R.top - 8, w: r.width + 20, h: r.height + 16 };
-        p.f.style.transform = `translate(${p.box.x}px,${p.box.y}px)`; continue;
+      } else {
+        const vis = p.cs.map(c => c.style.visibility); p.cs.forEach(c => c.style.visibility = '');
+        let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+        p.cp = p.cs.map(c => {
+          const r = c.getBoundingClientRect();
+          if (c.textContent.trim()) { x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom); }
+          return { x: r.right - R.left, y: r.top + r.height / 2 - R.top };
+        });
+        p.cs.forEach((c, k) => c.style.visibility = vis[k]);
+        p.box = { x: x0 - R.left - 10, y: y0 - R.top - 6, w: x1 - x0 + 20, h: y1 - y0 + 12 };
+        p.cl = { x: x0 - R.left, y: p.cp[0].y };
       }
-      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-      p.cp = p.cs.map(c => {
-        const r = c.getBoundingClientRect();
-        if (c.textContent.trim()) { x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom); }
-        return { x: r.right - R.left, y: r.top + r.height / 2 - R.top };
-      });
-      p.box = { x: x0 - R.left - 10, y: y0 - R.top - 6, w: x1 - x0 + 20, h: y1 - y0 + 12 };
-      p.cl = { x: x0 - R.left, y: p.cp[0].y };
       p.f.style.transform = `translate(${p.box.x}px,${p.box.y}px)`;
     }
   }
 }
 
-function curve(a, b, k) {
-  const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, off = Math.sin(Math.PI * k) * Math.min(90, L * .25);
-  return { x: a.x + dx * k - dy / L * off, y: a.y + dy * k + dx / L * off, click: -1 };
-}
-const caret = (p, n, R) => { const c = n > 0 ? p.cp[n - 1] : p.cl; return { x: R.left + c.x + 2, y: R.top + c.y }; };
+// Bildschirm-Punkte (live, weil die Seite scrollt)
+const sec = p => secs.find(s => s.parts.includes(p));
+const RR = p => p.sec.stick.getBoundingClientRect();
+const P_tl = p => { const R = RR(p); return { x: R.left + p.box.x, y: R.top + p.box.y }; };
+const P_br = p => { const R = RR(p); return { x: R.left + p.box.x + p.box.w, y: R.top + p.box.y + p.box.h }; };
+const P_car = (p, n) => { const R = RR(p), c = n > 0 ? p.cp[n - 1] : p.cl; return { x: R.left + c.x + 2, y: R.top + c.y }; };
+secs.forEach(s => s.parts.forEach(p => p.sec = s));
 
-function agentPos(s, a, R) {
-  const P = s.P; let prev = home(a); const g = s.segs[a];
-  for (const x of g) {
-    if (P < x.s) return { ...prev, click: -1 };
-    const p = x.p, u = (P - x.s) / (x.e - x.s);
-    if (x.k === 'h') { const br = { x: R.left + p.box.x + p.box.w, y: R.top + p.box.y + p.box.h }; if (u <= 1) return { ...br, click: -1 }; prev = br; continue; }
-    if (x.k === 'd') {
-      const tl = { x: R.left + p.box.x, y: R.top + p.box.y }, br = { x: tl.x + p.box.w, y: tl.y + p.box.h };
-      if (u <= 1) {
-        if (u < .45) return curve(prev, tl, ease(u / .45));
-        const k = (u - .45) / .55, d = ease(k); return { x: tl.x + (br.x - tl.x) * d, y: tl.y + (br.y - tl.y) * d, click: k / .3 };
+function show(p, n) {
+  n = Math.round(clamp(n, 0, p.nc));
+  if (n === p.n) return; p.n = n;
+  if (p.bar) p.fill.style.width = (p.v * n / p.nc * 100) + '%';
+  else p.cs.forEach((c, k) => c.style.visibility = k < n ? '' : 'hidden');
+}
+function finish(p) { show(p, p.nc); p.st = 'done'; p.fv = 0; p.dk = 1; if (p.script) p.e.classList.add('painted'); if (p.chip) p.e.classList.add('on'); }
+
+// ---------- Cursor / Agenten ----------
+const agents = [...Array(NA)].map((_, a) => {
+  const c = document.createElement('div'); c.className = 'cur'; c.innerHTML = ARROW;
+  const r = document.createElement('div'); r.className = 'ring';
+  document.body.append(c, r);
+  const h = home(a);
+  return { a, c, r, x: h.x, y: h.y, lx: h.x, ly: h.y, steps: [], cur: null, u: 0, ring: -1, rx: 0, ry: 0, idleT: rnd(.5, 4), kind: '' };
+});
+function home(a) { const r = a % 2, k = ((a >> 1) + .5) / Math.ceil(NA / 2); return { x: r ? innerWidth + 60 : -60, y: innerHeight * (.08 + k * .84) }; }
+const offscreen = A => A.lx < -20 || A.lx > innerWidth + 20;
+
+// Schritt-Typen: fly(to), drag(p), click, type(p,a,b,dur), wait(cond,at), do(fn)
+const fly = (to, extra = {}) => ({ t: 'fly', to, ...extra });
+const click = (fn) => ({ t: 'click', fn });
+const typ = (p, a, b, per = .05) => ({ t: 'type', p, a, b, dur: Math.max(.25, Math.abs(b - a) * per) });
+const drag = (p, temp = false) => ({ t: 'drag', p, temp, dur: .8 });
+const wait = (cond, at, max = 99) => ({ t: 'wait', cond, at, dur: max });
+const act = fn => ({ t: 'do', fn });
+
+function buildTask(A, p) {
+  p.busy = true; p.st = 'drawing'; A.kind = 'build';
+  const steps = [fly(() => P_tl(p)), click(), drag(p)];
+  if (p.hand) {
+    // Uebergabe: Box ziehen, an der Ecke warten, bis ein anderer reinklickt
+    steps.push(act(() => { p.st = 'await'; p.holder = A; }), wait(() => p.taken, () => P_br(p), 6),
+      act(() => { if (!p.taken) { p.st = 'drawn'; p.hand = false; p.busy = false; p.holder = null; } }));
+  } else {
+    steps.push(fly(() => P_car(p, 0)), click(), typ(p, 0, p.nc, p.bar ? .05 : .042));
+    if (p.script) steps.push(fly(() => P_car(p, p.nc)), click(() => p.e.classList.add('painted')));
+    steps.push(act(() => { finish(p); p.busy = false; }));
+  }
+  return steps;
+}
+function writeTask(A, p) {
+  A.kind = 'build'; p.st = 'writing';
+  const steps = [fly(() => P_car(p, 0)), click(() => { p.taken = true; __ev.push({ k: 'handoff', from: p.holder?.a, to: A.a, t: performance.now() }); }), typ(p, 0, p.nc, .042)];
+  if (p.script) steps.push(fly(() => P_car(p, p.nc)), click(() => p.e.classList.add('painted')));
+  steps.push(act(() => { finish(p); p.busy = false; }));
+  return steps;
+}
+// Leerlauf-Aufgaben: was die Cursor machen, wenn gerade nichts zu bauen ist
+function idleTask(A, p) {
+  p.busy = true; A.kind = 'idle'; __ev.push({ k: 'idle', a: A.a, t: performance.now() });
+  const r = Math.random();
+  if (p.bar) return [fly(() => P_car(p, 0)), click(), typ(p, 0, p.nc, .07), act(() => { p.busy = false; })];
+  if (p.chip && r < .6) return [fly(() => P_br(p)), click(() => { p.e.classList.remove('on'); void p.e.offsetWidth; p.e.classList.add('on', 'tap'); setTimeout(() => p.e.classList.remove('tap'), 700); }), wait(() => false, () => P_br(p), rnd(.3, .8)), act(() => { p.busy = false; })];
+  if (r < .45 && p.nc <= 22) // Text neu schreiben: loeschen und wieder tippen
+    return [fly(() => P_car(p, p.nc)), click(), typ(p, p.nc, 0, .03), wait(() => false, () => P_car(p, 0), .25), typ(p, 0, p.nc, .055), act(() => { p.busy = false; })];
+  // Auswahl-Box ziehen, kurz halten, wieder loslassen
+  return [fly(() => P_tl(p)), click(), drag(p, true), wait(() => false, () => P_br(p), rnd(.5, 1.2)), act(() => { p.fv = 0; p.busy = false; })];
+}
+
+const activeSecs = () => secs.filter(s => { if (s.done) return false; const r = s.el.getBoundingClientRect(); return r.top < innerHeight * .95 && r.bottom > innerHeight * .2; }).sort((a, b) => a.si - b.si);
+const visible = p => { const r = p.e.getBoundingClientRect(); return r.top > 40 && r.bottom < innerHeight - 40; };
+
+function nextTask(A) {
+  for (const s of activeSecs()) {
+    // Uebergaben zuerst
+    const aw = s.parts.find(p => p.st === 'await' && !p.writer && p.holder !== A);
+    if (aw) { aw.writer = A; return writeTask(A, aw); }
+    const open = s.parts.filter(p => p.st !== 'done' && p.st !== 'todo').length;
+    const first = s.parts.findIndex(p => p.st === 'todo');
+    if (first >= 0 && open < 10) return buildTask(A, s.parts[first]);
+  }
+  return null;
+}
+
+function startStep(A, st) {
+  A.cur = st; A.u = 0; A.sx = A.lx; A.sy = A.ly;
+  if (st.t === 'fly') { const to = st.to(); st.dur = clamp(Math.hypot(to.x - A.lx, to.y - A.ly) / 430, .45, 2.6); st.bend = rnd(-.3, .3); }
+  if (st.t === 'click') { st.dur = .22; A.ring = 0; A.rx = A.lx; A.ry = A.ly; st.fn && st.fn(); }
+  if (st.t === 'drag') { st.p.fv = 1; st.p.dk = 0; }
+  if (st.t === 'do') { st.fn(); st.dur = 0; }
+  if (st.t === 'type') { st.p.fv = 1; }
+}
+
+function runAgent(A, dt, ts) {
+  if (!A.cur) {
+    if (A.steps.length) startStep(A, A.steps.shift());
+    else {
+      const t = nextTask(A);
+      if (t) { A.steps = t; startStep(A, A.steps.shift()); }
+      else {
+        A.kind = '';
+        A.idleT -= dt;
+        const idlers = agents.filter(o => o.kind === 'idle').length;
+        if (A.idleT <= 0) {
+          A.idleT = rnd(1.5, 5);
+          if (idlers < 6) {
+            const cand = secs.flatMap(s => s.parts).filter(p => p.st === 'done' && !p.busy && visible(p));
+            if (cand.length) { A.steps = idleTask(A, cand[Math.floor(Math.random() * cand.length)]); startStep(A, A.steps.shift()); }
+          }
+        }
+        if (!A.cur) { // nach Hause (ausserhalb des Bildschirms) schweben
+          const h = home(A.a); A.lx = h.x; A.ly = h.y;
+        }
+        return;
       }
-      prev = br;
-    } else {
-      const st = caret(p, 0, R), en = caret(p, p.nc, R);
-      if (u <= 1) {
-        if (u < .25) return curve(prev, st, ease(u / .25));
-        if (u < .35) return { ...st, click: (u - .25) / .1 };
-        if (u < .9) return { ...caret(p, Math.round((u - .35) / .55 * p.nc), R), click: -1 };
-        return { ...en, click: p.script ? (u - .9) / .1 : -1 };
-      }
-      prev = en;
     }
   }
-  const last = g[g.length - 1];
-  return last ? curve(prev, home(a), ease(clamp((P - last.e) / .08))) : { ...prev, click: -1 };
-}
-
-function paint(s) {
-  for (const p of s.parts) {
-    const ud = clamp((s.P - p.ds) / (p.de - p.ds)), uw = clamp((s.P - p.ws) / (p.we - p.ws));
-    const n = Math.round(clamp((uw - .35) / .55) * p.nc);
-    if (n !== p.n) { if (p.bar) p.fill.style.width = (p.v * n / p.nc * 100) + '%'; else p.cs.forEach((c, i) => c.style.visibility = i < n ? '' : 'hidden'); p.n = n; }
-    const d = ease(clamp((ud - .45) / .55));
-    p.f.style.opacity = ud <= .45 ? 0 : uw < .9 ? 1 : 1 - (uw - .9) / .1;
-    p.f.style.width = p.box.w * d + 'px'; p.f.style.height = p.box.h * d + 'px';
-    if (p.script) p.e.classList.toggle('painted', uw >= .93);
+  const st = A.cur;
+  A.u += st.dur > 0 ? dt * ts / st.dur : 1;
+  const u = clamp(A.u);
+  if (st.t === 'fly') {
+    const to = st.to(), k = ease(u), dx = to.x - A.sx, dy = to.y - A.sy, L = Math.hypot(dx, dy) || 1, off = Math.sin(Math.PI * k) * Math.min(80, L * .2) * (st.bend > 0 ? 1 : -1);
+    A.lx = A.sx + dx * k - dy / L * off; A.ly = A.sy + dy * k + dx / L * off;
+  } else if (st.t === 'drag') {
+    const p = st.p, a = P_tl(p), b = P_br(p), k = ease(u); p.dk = k; p.fv = 1;
+    A.lx = a.x + (b.x - a.x) * k; A.ly = a.y + (b.y - a.y) * k;
+  } else if (st.t === 'type') {
+    const n = Math.round(st.a + (st.b - st.a) * u); show(st.p, n); const c = P_car(st.p, n); A.lx = c.x; A.ly = c.y;
+    if (u >= 1 && st.b === st.p.nc) st.p.fv = 0;
+  } else if (st.t === 'wait') {
+    const c = st.at(); A.lx = c.x; A.ly = c.y;
+    if (st.cond()) A.u = 1;
   }
-  if (s.hint) s.hint.classList.toggle('on', s.P > .9);
+  if (A.u >= 1) A.cur = null;
 }
 
-// --- Weiches Scrollen: Mausrad-Rasten werden ausgeglichen ---
+// ---------- Weiches Scrollen ----------
 let tgt = scrollY, cur = scrollY, wheeling = false;
 const maxY = () => document.documentElement.scrollHeight - innerHeight;
 if (!RM) addEventListener('wheel', e => {
@@ -244,50 +356,58 @@ if (!RM) addEventListener('wheel', e => {
 }, { passive: false });
 document.querySelector('.end .hint a').addEventListener('click', e => { e.preventDefault(); if (RM) return scrollTo(0, 0); if (!wheeling) cur = scrollY; tgt = 0; wheeling = true; });
 
-let last = performance.now(), lastY = scrollY, vel = 0, lastActive = null;
+// ---------- Hauptschleife ----------
+let last = performance.now(), lastY = scrollY, vel = 0, lastAcc = null;
+window.__maxv = 0;
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   if (wheeling) { cur += (tgt - cur) * (1 - Math.exp(-dt * 8)); if (Math.abs(tgt - cur) < .5) { cur = tgt; wheeling = false; } scrollTo(0, cur); }
-  // Scroll-Tempo, geglaettet -> Bau-Tempo
   const v = Math.abs(scrollY - lastY) / Math.max(dt, 1e-3); lastY = scrollY;
   vel += (v - vel) * (1 - Math.exp(-dt * 3));
-  const H = innerHeight;
-  let active = null;
-  for (const s of secs) { if (s.stick.getBoundingClientRect().top < H * .3) active = s; }
+  const H = innerHeight, ts = clamp(1 + vel / H * .6, 1, 1.5);   // Scrollen macht etwas schneller, aber gedeckelt
+
+  // Abschnitte, an denen man vorbei ist, sofort fertig machen
   for (const s of secs) {
-    if (s.P >= 1) continue;
-    const r = s.stick.getBoundingClientRect();
-    if (window.__freeze) { paint(s); continue; }
-    if (s === active) s.P = Math.min(1, s.P + dt * Math.min(1.4, (s.hero ? .24 : .1) + vel / H * 1.3));
-    else if (r.bottom < H * .5) s.P = Math.min(1, s.P + dt * 2);
-    paint(s);
+    if (s.done) continue;
+    const r = s.el.getBoundingClientRect();
+    if (r.bottom < H * .15 || RM) { s.parts.forEach(p => { finish(p); p.busy = false; }); agents.forEach(A => { if (A.steps.some(x => x.p && x.p.sec === s) || (A.cur && A.cur.p && A.cur.p.sec === s)) { A.steps = []; A.cur = null; A.kind = ''; } }); }
+    if (s.parts.every(p => p.st === 'done')) { s.done = true; s.hint && s.hint.classList.add('on'); }
   }
-  if (active && active !== lastActive) { g.style.color = getComputedStyle(active.el).getPropertyValue('--ac'); lastActive = active; }
-  const k = 1 - Math.exp(-dt * 16);
-  curs.forEach((q, a) => {
-    if (!active || RM) { q.c.style.opacity = 0; q.r.style.opacity = 0; return; }
-    const t = agentPos(active, a, active.stick.getBoundingClientRect());
-    q.x += (t.x - q.x) * k; q.y += (t.y - q.y) * k;
-    const x = q.x + Math.sin(now / 700 + a * 2) * 2, y = q.y + Math.cos(now / 900 + a) * 2;
-    q.c.style.opacity = 1; q.c.style.transform = `translate(${x - 3}px,${y - 2}px)`;
-    if (t.click >= 0 && t.click <= 1) { q.r.style.opacity = 1 - t.click; q.r.style.transform = `translate(${x}px,${y}px) scale(${.3 + t.click * 1.2})`; }
-    else q.r.style.opacity = 0;
-  });
+  for (const A of agents) runAgent(A, dt, ts);
+
+  // Rahmen
+  for (const s of secs) for (const p of s.parts) {
+    p.fo += (p.fv - p.fo) * (1 - Math.exp(-dt * (p.fv ? 20 : 6)));
+    if (p.fo < .01 && !p.fv) { if (p.f.style.opacity !== '0') p.f.style.opacity = 0; continue; }
+    p.f.style.opacity = p.fo.toFixed(3); p.f.style.width = p.box.w * p.dk + 'px'; p.f.style.height = p.box.h * p.dk + 'px';
+  }
+
+  // Cursor zeichnen, mit hartem Tempo-Limit
+  for (const A of agents) {
+    const dx = A.lx - A.x, dy = A.ly - A.y, d = Math.hypot(dx, dy), m = VMAX * dt;
+    if (d > m) { A.x += dx / d * m; A.y += dy / d * m; } else { A.x = A.lx; A.y = A.ly; }
+    const sp = Math.min(d, m) / Math.max(dt, 1e-3); if (!offscreen(A)) __maxv = Math.max(__maxv, sp);
+    const x = A.x + Math.sin(now / 700 + A.a * 2) * 1.6, y = A.y + Math.cos(now / 900 + A.a) * 1.6;
+    A.c.style.opacity = RM ? 0 : 1; A.c.style.transform = `translate(${x - 3}px,${y - 2}px)`;
+    if (A.ring >= 0) { A.ring += dt / .45; if (A.ring > 1) { A.ring = -1; A.r.style.opacity = 0; } else { A.r.style.opacity = 1 - A.ring; A.r.style.transform = `translate(${x}px,${y}px) scale(${.3 + A.ring * 1.2})`; } }
+  }
+
+  // Tiefenmesser-Farbe = Akzent des sichtbaren Abschnitts
+  const mid = secs.filter(s => s.el.getBoundingClientRect().top < H * .5).pop();
+  if (mid && mid !== lastAcc) { g.style.color = getComputedStyle(mid.el).getPropertyValue('--ac'); lastAcc = mid; }
   requestAnimationFrame(frame);
 }
 
+secs.forEach(s => s.parts.forEach(p => show(p, 0)));
 measure();
-secs.forEach(paint);
-document.fonts.ready.then(() => { measure(); secs.forEach(paint); });
+document.fonts.ready.then(measure);
 addEventListener('resize', measure);
 requestAnimationFrame(frame);
 
-// Tiefenmesser
 addEventListener('scroll', () => {
-  const p = scrollY / maxY();
-  g.textContent = Math.round(p * 10935).toLocaleString('de-DE') + ' M';
+  g.textContent = Math.round(scrollY / maxY() * 10935).toLocaleString('de-DE') + ' M';
 }, { passive: true });
-window.__secs = secs;
+window.__secs = secs; window.__agents = agents;
 </script>
 </body>
 </html>
