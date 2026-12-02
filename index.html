@@ -24,14 +24,20 @@ h2{font-size:clamp(44px,7vw,96px)}
 .script{font-family:CI;font-size:clamp(34px,4.4vw,60px);text-transform:none;letter-spacing:0;display:block;color:var(--ac);margin-top:.15em;transition:color .5s}
 .script.pre{margin:0 0 .1em}
 .js .script:not(.painted){color:var(--fg)}
-.facts{display:flex;margin-top:30px}
+.facts{display:flex;gap:64px;margin-top:30px;flex-wrap:wrap}
 .fact b{font-family:IB;font-size:56px;line-height:1.1;display:block;color:var(--fg)}
 .fact>span{font-size:14px;color:var(--mu)}
 .hint{margin-top:60px;font-size:14px;color:var(--fg);opacity:.7;transition:opacity .6s}
 .js .hint:not(.on){opacity:0}
-.gauge{position:fixed;left:24px;top:50%;translate:0 -50%;font-family:IB;font-size:13px;letter-spacing:.1em;writing-mode:vertical-rl;rotate:180deg;color:var(--fg);opacity:.6}
+.gauge{position:fixed;left:24px;top:50%;translate:0 -50%;font-family:IB;font-size:13px;letter-spacing:.1em;writing-mode:vertical-rl;rotate:180deg;color:var(--fg);opacity:.8;transition:color .8s}
 .end .stick{text-align:center;justify-content:center}
 .end .facts{justify-content:center}
+/* Druck-Balken */
+.press{margin-top:38px;max-width:520px}
+.bar{position:relative;height:10px;border-radius:6px;background:rgba(232,241,242,.12);overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;min-width:0;background:var(--fg);border-radius:6px}
+.barl{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-top:10px}
+.end .press{margin-left:auto;margin-right:auto}
 /* Agentic Build: weisse Rahmen + weisse Cursor, keine Namen */
 .frame{position:absolute;left:0;top:0;border:1.5px dashed rgba(255,255,255,.85);pointer-events:none;opacity:0;border-radius:3px}
 .frame i{position:absolute;width:8px;height:8px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
@@ -47,73 +53,103 @@ h2{font-size:clamp(44px,7vw,96px)}
 <body>
 <div class="gauge" id="g">0 M</div>
 
-<section class="hero"><div class="stick"><div class="wrap">
+<section class="hero" style="--ac:#FF7A3D"><div class="stick"><div class="wrap">
   <div class="depth" data-b>0 m · Oberfläche</div>
   <h1><span class="t" data-b>Abtauchen</span><span class="script" data-b>elf Kilometer nach unten</span></h1>
+  
+  <div class="press"><div class="bar" data-b data-v="0.006"><i></i></div><div class="barl" data-b>Druck · 1 bar</div></div>
   <div class="hint">↓</div>
 </div></div></section>
 
-<section><div class="stick"><div class="wrap">
+<section style="--ac:#FFC94A"><div class="stick"><div class="wrap">
   <div class="depth" data-b>200 m · Sonnenlichtzone</div>
-  <h2><span class="t" data-b>Das Licht</span><span class="script" data-b>wird schwächer</span></h2>
-  <div class="facts"><div class="fact"><b data-b>90 %</b><span data-b>aller Meereslebewesen</span></div></div>
+  <h2><span class="t" data-b data-h>Das Licht</span><span class="script" data-b>wird schwächer</span></h2>
+  <div class="facts"><div class="fact"><b data-b>90 %</b><span data-b>aller Meereslebewesen</span></div><div class="fact"><b data-b>1 %</b><span data-b>Licht kommt noch an</span></div></div>
+  <div class="press"><div class="bar" data-b data-v="0.019"><i></i></div><div class="barl" data-b>Druck · 21 bar</div></div>
 </div></div></section>
 
-<section><div class="stick"><div class="wrap">
+<section style="--ac:#5CF2D6"><div class="stick"><div class="wrap">
   <div class="depth" data-b>1.000 m · Dämmerzone</div>
   <h2><span class="t" data-b>Ewige</span><span class="script" data-b>Dämmerung</span></h2>
-  <div class="facts"><div class="fact"><b data-b>0 %</b><span data-b>Sonnenlicht</span></div></div>
+  <div class="facts"><div class="fact"><b data-b>76 %</b><span data-b>der Tiere leuchten selbst</span></div><div class="fact"><b data-b>4 °C</b><span data-b>Wasser</span></div></div>
+  <div class="press"><div class="bar" data-b data-v="0.092"><i></i></div><div class="barl" data-b>Druck · 101 bar</div></div>
 </div></div></section>
 
-<section><div class="stick"><div class="wrap">
+<section style="--ac:#B9A6FF"><div class="stick"><div class="wrap">
+  <div class="depth" data-b>2.250 m · Pottwal</div>
+  <h2><span class="script pre" data-b>der</span><span class="t" data-b data-h>Pottwal</span></h2>
+  <div class="facts"><div class="fact"><b data-b>90 min</b><span data-b>ohne Luft zu holen</span></div><div class="fact"><b data-b>2.250 m</b><span data-b>tiefster gemessener Tauchgang</span></div></div>
+  <div class="press"><div class="bar" data-b data-v="0.205"><i></i></div><div class="barl" data-b>Druck · 226 bar</div></div>
+</div></div></section>
+
+<section style="--ac:#FF4E2A"><div class="stick"><div class="wrap">
+  <div class="depth" data-b>2.500 m · Hydrothermalquellen</div>
+  <h2><span class="t" data-b>Schwarze Raucher</span><span class="script" data-b>kochende Quellen</span></h2>
+  <div class="facts"><div class="fact"><b data-b>400 °C</b><span data-b>heißes Wasser</span></div><div class="fact"><b data-b>1977</b><span data-b>entdeckt</span></div></div>
+  <div class="press"><div class="bar" data-b data-v="0.228"><i></i></div><div class="barl" data-b>Druck · 251 bar</div></div>
+</div></div></section>
+
+<section style="--ac:#E8C27A"><div class="stick"><div class="wrap">
+  <div class="depth" data-b>3.800 m · Wrack</div>
+  <h2><span class="script pre" data-b>die</span><span class="t" data-b>Titanic</span></h2>
+  <div class="facts"><div class="fact"><b data-b>73 Jahre</b><span data-b>verschollen</span></div><div class="fact"><b data-b>1985</b><span data-b>wiedergefunden</span></div></div>
+  <div class="press"><div class="bar" data-b data-v="0.346"><i></i></div><div class="barl" data-b>Druck · 381 bar</div></div>
+</div></div></section>
+
+<section style="--ac:#7DF9FF"><div class="stick"><div class="wrap">
   <div class="depth" data-b>4.000 m · Tiefsee-Ebene</div>
-  <h2><span class="script pre" data-b>die</span><span class="t" data-b>Große Stille</span></h2>
-  <div class="facts"><div class="fact"><b data-b>400 bar</b><span data-b>Druck</span></div></div>
+  <h2><span class="script pre" data-b>die</span><span class="t" data-b data-h>Große Stille</span></h2>
+  <div class="facts"><div class="fact"><b data-b>2 °C</b><span data-b>Wasser</span></div><div class="fact"><b data-b>Wochen</b><span data-b>Fallzeit des Meeresschnees</span></div></div>
+  <div class="press"><div class="bar" data-b data-v="0.365"><i></i></div><div class="barl" data-b>Druck · 401 bar</div></div>
 </div></div></section>
 
-<section><div class="stick"><div class="wrap">
+<section style="--ac:#FF5FA2"><div class="stick"><div class="wrap">
   <div class="depth" data-b>6.000 m · Hadalzone</div>
   <h2><span class="script pre" data-b>die</span><span class="t" data-b>Gräben</span></h2>
-  <div class="facts"><div class="fact"><b data-b>8.336 m</b><span data-b>tiefster Fisch</span></div></div>
+  <div class="facts"><div class="fact"><b data-b>8.336 m</b><span data-b>tiefster Fisch</span></div><div class="fact"><b data-b>1–2 °C</b><span data-b>Wasser</span></div></div>
+  <div class="press"><div class="bar" data-b data-v="0.546"><i></i></div><div class="barl" data-b>Druck · 601 bar</div></div>
 </div></div></section>
 
-<section class="end"><div class="stick"><div class="wrap">
+<section class="end" style="--ac:#FF3B5C"><div class="stick"><div class="wrap">
   <div class="depth" data-b>10.935 m · Challengertief</div>
-  <h1><span class="script pre" data-b>ganz</span><span class="t" data-b>Unten</span></h1>
-  <div class="facts"><div class="fact"><b data-b>1.000×</b><span data-b>Druck wie an der Oberfläche</span></div></div>
+  <h1><span class="script pre" data-b>ganz</span><span class="t" data-b data-h>Unten</span></h1>
+  <div class="facts"><div class="fact"><b data-b>1.000×</b><span data-b>Druck wie an der Oberfläche</span></div><div class="fact"><b data-b>1960</b><span data-b>erste Menschen unten</span></div></div>
+  <div class="press"><div class="bar" data-b data-v="1.000"><i></i></div><div class="barl" data-b>Druck · 1.100 bar</div></div>
   <div class="hint"><a href="#" style="color:inherit">↑</a></div>
 </div></div></section>
 
 <script>
 document.documentElement.classList.add('js');
+const g = document.getElementById('g');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-const NA = 3;
+const NA = 12;
 const ARROW = '<svg viewBox="0 0 24 24"><path d="M3 2v18l5-4.6 3.6 7.4 3.2-1.5L11.3 14H18z" fill="#fff" stroke="#0A1A26" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 const curs = [...Array(NA)].map(() => {
   const c = document.createElement('div'); c.className = 'cur'; c.innerHTML = ARROW;
   const r = document.createElement('div'); r.className = 'ring';
-  document.body.append(c, r); return { c, r, x: innerWidth, y: innerHeight / 2 };
+  document.body.append(c, r); return { c, r, x: -80, y: innerHeight / 2 };
 });
-const home = a => ({ x: innerWidth * [.86, .93, .8][a], y: innerHeight * [.22, .55, .84][a] });
+// Parkplaetze knapp ausserhalb des Bildschirms: Cursor fliegen rein, arbeiten, fliegen wieder raus
+const home = a => { const r = a % 2, k = ((a >> 1) + .5) / Math.ceil(NA / 2); return { x: r ? innerWidth + 60 : -60, y: innerHeight * (.08 + k * .84) }; };
 
-// Uebergaben: [Abschnitt, Bauteil] -> einer zieht die Box, ein anderer schreibt rein
-const HANDOFF = new Set(['1,1', '3,3']);
+// Uebergaben: Elemente mit data-h -> einer zieht die Box, ein anderer schreibt rein
 
 const secs = [...document.querySelectorAll('section')].map((el, si) => {
   const stick = el.querySelector('.stick');
   const parts = [...el.querySelectorAll('[data-b]')].map((e, i) => {
-    const txt = e.textContent; e.textContent = '';
-    const cs = [...txt].map(ch => { const s = document.createElement('span'); s.textContent = ch; e.appendChild(s); return s; });
+    const bar = e.classList.contains('bar');
+    let cs = [];
+    if (!bar) { const txt = e.textContent; e.textContent = ''; cs = [...txt].map(ch => { const s = document.createElement('span'); s.textContent = ch; e.appendChild(s); return s; }); }
     const f = document.createElement('div'); f.className = 'frame'; f.innerHTML = '<i></i><i></i><i></i><i></i>'; stick.appendChild(f);
-    return { e, cs, f, n: -1, script: e.classList.contains('script'), hand: HANDOFF.has(si + ',' + i) };
+    return { e, cs, f, n: -1, bar, v: +e.dataset.v || 0, fill: bar && e.querySelector('i'), nc: bar ? 14 : cs.length, script: e.classList.contains('script'), hand: e.hasAttribute('data-h') };
   });
   // Zeitplan: jeder Agent macht immer nur eine Sache gleichzeitig
   const F = Array(NA).fill(0), segs = [...Array(NA)].map(() => []), D = .45, L = .6;
   const free = (ex = -1) => F.map((v, a) => [v, a]).filter(x => x[1] !== ex).sort((x, y) => x[0] - y[0])[0][1];
   parts.forEach((p, i) => {
-    const d = free(); p.ds = Math.max(i * .42, F[d]); p.de = p.ds + D; F[d] = p.de;
+    const d = free(); p.ds = Math.max(i * .2, F[d]); p.de = p.ds + D; F[d] = p.de;
     let w = d;
     if (p.hand) { w = free(d); p.ws = Math.max(p.de - .05, F[w]); F[d] = p.ws + L * .45; p.hold = 1; }
     else p.ws = p.de;
@@ -130,6 +166,13 @@ function measure() {
   for (const s of secs) {
     const R = s.stick.getBoundingClientRect();
     for (const p of s.parts) {
+      if (p.bar) {
+        const r = p.e.getBoundingClientRect(), w = Math.max(r.width * p.v, 6), y = r.top + r.height / 2 - R.top;
+        p.cp = [...Array(p.nc)].map((_, k) => ({ x: r.left - R.left + w * (k + 1) / p.nc, y }));
+        p.cl = { x: r.left - R.left, y };
+        p.box = { x: r.left - R.left - 10, y: r.top - R.top - 8, w: r.width + 20, h: r.height + 16 };
+        p.f.style.transform = `translate(${p.box.x}px,${p.box.y}px)`; continue;
+      }
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
       p.cp = p.cs.map(c => {
         const r = c.getBoundingClientRect();
@@ -163,11 +206,11 @@ function agentPos(s, a, R) {
       }
       prev = br;
     } else {
-      const st = caret(p, 0, R), en = caret(p, p.cs.length, R);
+      const st = caret(p, 0, R), en = caret(p, p.nc, R);
       if (u <= 1) {
         if (u < .25) return curve(prev, st, ease(u / .25));
         if (u < .35) return { ...st, click: (u - .25) / .1 };
-        if (u < .9) return { ...caret(p, Math.round((u - .35) / .55 * p.cs.length), R), click: -1 };
+        if (u < .9) return { ...caret(p, Math.round((u - .35) / .55 * p.nc), R), click: -1 };
         return { ...en, click: p.script ? (u - .9) / .1 : -1 };
       }
       prev = en;
@@ -180,8 +223,8 @@ function agentPos(s, a, R) {
 function paint(s) {
   for (const p of s.parts) {
     const ud = clamp((s.P - p.ds) / (p.de - p.ds)), uw = clamp((s.P - p.ws) / (p.we - p.ws));
-    const n = Math.round(clamp((uw - .35) / .55) * p.cs.length);
-    if (n !== p.n) { p.cs.forEach((c, i) => c.style.visibility = i < n ? '' : 'hidden'); p.n = n; }
+    const n = Math.round(clamp((uw - .35) / .55) * p.nc);
+    if (n !== p.n) { if (p.bar) p.fill.style.width = (p.v * n / p.nc * 100) + '%'; else p.cs.forEach((c, i) => c.style.visibility = i < n ? '' : 'hidden'); p.n = n; }
     const d = ease(clamp((ud - .45) / .55));
     p.f.style.opacity = ud <= .45 ? 0 : uw < .9 ? 1 : 1 - (uw - .9) / .1;
     p.f.style.width = p.box.w * d + 'px'; p.f.style.height = p.box.h * d + 'px';
@@ -201,7 +244,7 @@ if (!RM) addEventListener('wheel', e => {
 }, { passive: false });
 document.querySelector('.end .hint a').addEventListener('click', e => { e.preventDefault(); if (RM) return scrollTo(0, 0); if (!wheeling) cur = scrollY; tgt = 0; wheeling = true; });
 
-let last = performance.now(), lastY = scrollY, vel = 0;
+let last = performance.now(), lastY = scrollY, vel = 0, lastActive = null;
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   if (wheeling) { cur += (tgt - cur) * (1 - Math.exp(-dt * 8)); if (Math.abs(tgt - cur) < .5) { cur = tgt; wheeling = false; } scrollTo(0, cur); }
@@ -219,6 +262,7 @@ function frame(now) {
     else if (r.bottom < H * .5) s.P = Math.min(1, s.P + dt * 2);
     paint(s);
   }
+  if (active && active !== lastActive) { g.style.color = getComputedStyle(active.el).getPropertyValue('--ac'); lastActive = active; }
   const k = 1 - Math.exp(-dt * 16);
   curs.forEach((q, a) => {
     if (!active || RM) { q.c.style.opacity = 0; q.r.style.opacity = 0; return; }
@@ -239,7 +283,6 @@ addEventListener('resize', measure);
 requestAnimationFrame(frame);
 
 // Tiefenmesser
-const g = document.getElementById('g');
 addEventListener('scroll', () => {
   const p = scrollY / maxY();
   g.textContent = Math.round(p * 10935).toLocaleString('de-DE') + ' M';
